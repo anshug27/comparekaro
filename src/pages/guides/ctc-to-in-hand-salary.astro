@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'Why is my in-hand salary much less than CTC divided by 12?', a: 'CTC includes employer PF, gratuity, insurance and sometimes variable pay that you do not receive monthly. Employee PF, professional tax and income tax are then deducted from gross. So in-hand is typically 65 to 80% of CTC/12 depending on structure.' },
+  { q: 'What is a good basic salary percentage?', a: 'Basic is often 40 to 50% of CTC. Higher basic means higher PF and gratuity, which builds retirement savings but lowers monthly in-hand. Lower basic raises in-hand but reduces PF and some allowances linked to basic.' },
+  { q: 'Is variable pay part of monthly salary?', a: 'Usually not. Variable or performance pay is paid quarterly or yearly if targets are met, and can be zero. Do not plan monthly expenses assuming the full variable amount.' },
+  { q: 'How is HRA exemption calculated?', a: 'Under the old tax regime, exemption is the least of actual HRA received, rent paid minus 10% of basic, and 40% of basic (50% in metro cities). It needs rent receipts and landlord PAN above the threshold.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'CTC to In-Hand Salary: Where the Money Goes',
+      description: 'CTC vs in-hand salary explained with a ₹12 lakh CTC example: basic, HRA, PF, gratuity, variable pay, tax and why in-hand is much lower than CTC/12.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/ctc-to-in-hand-salary',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="CTC to In-Hand Salary: How Your Salary Breakup Works"
+  description="CTC vs in-hand salary explained with a ₹12 lakh CTC example: basic, HRA, PF, gratuity, variable pay, tax and why in-hand is much lower than CTC/12."
+  heading="CTC to In-Hand Salary: Where the Money Goes"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Salary & Tax Calculator', href: '/tools/salary-calculator', description: 'Estimate in-hand salary and compare old vs new tax regime.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Plan investing a fixed part of your in-hand salary.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Convert a goal into a monthly saving target.' },
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Keep EMIs within a safe share of in-hand pay.' },
+  ]}
+>
+  <section>
+    <p>A ₹12 lakh CTC offer sounds like ₹1 lakh a month, yet the first salary credit is often near ₹75,000. Nothing is wrong; CTC and in-hand salary measure different things. CTC is the company's total cost for employing you. In-hand is what reaches your bank after employer contributions, your own PF, taxes and the parts of CTC paid later or only on performance.</p>
+    <div class="callout"><p class="!mb-0"><strong>Rule of thumb:</strong> in-hand is commonly 65 to 80% of CTC divided by 12. Estimate yours with the <a href="/tools/salary-calculator">Salary &amp; Tax Calculator</a> before accepting an offer or planning an EMI.</p></div>
+  </section>
+  <section>
+    <h2>Example breakup of ₹12,00,000 CTC</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Component</th><th>Yearly</th><th>Monthly</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Basic salary (40% of CTC)</td><td>₹4,80,000</td><td>₹40,000</td><td>Base for PF, gratuity, HRA</td></tr>
+        <tr><td>HRA (50% of basic, metro)</td><td>₹2,40,000</td><td>₹20,000</td><td>Tax exemption only under old regime with rent proof</td></tr>
+        <tr><td>Special allowance</td><td>₹2,61,600</td><td>₹21,800</td><td>Balancing figure, fully taxable</td></tr>
+        <tr><td>Employer PF (12% of basic)</td><td>₹57,600</td><td>₹4,800</td><td>In CTC, goes to your EPF, not bank</td></tr>
+        <tr><td>Gratuity provision (4.81% of basic)</td><td>₹23,088</td><td>₹1,924</td><td>Paid after 5 years of service</td></tr>
+        <tr><td>Variable pay (example)</td><td>₹1,20,000</td><td>—</td><td>Paid on performance, may be less or zero</td></tr>
+        <tr><td>Insurance and other benefits</td><td>₹17,712</td><td>₹1,476</td><td>Employer cost, not cash</td></tr>
+      </tbody>
+    </table></div>
+    <p>Gross monthly pay in this example is ₹40,000 + ₹20,000 + ₹21,800 = ₹81,800. From that, employee PF of ₹4,800, professional tax (often around ₹200 a month where applicable) and income tax TDS are deducted. Depending on regime and deductions, in-hand lands roughly in the ₹72,000 to ₹76,000 range, well below ₹1,00,000.</p>
+  </section>
+  <section>
+    <h2>How to read an offer letter</h2>
+    <ol>
+      <li><strong>Separate fixed from variable:</strong> compare offers on fixed pay first; treat variable as a bonus, not salary.</li>
+      <li><strong>Check basic percentage:</strong> higher basic builds PF and gratuity but lowers in-hand; very low basic can hurt long-term benefits.</li>
+      <li><strong>Look for one-time items:</strong> joining bonus and relocation are not part of recurring salary, and joining bonus often has a clawback if you leave early.</li>
+      <li><strong>Confirm deductions:</strong> employee PF, professional tax, meal or transport deductions and insurance premiums you must pay.</li>
+      <li><strong>Plan on in-hand:</strong> keep total EMIs below roughly 35 to 40% of in-hand pay; test with the <a href="/tools/emi-calculator">EMI Calculator</a>.</li>
+    </ol>
+    <p>Once you know your in-hand figure, automate saving on salary day. Even ₹5,000 a month invested early compounds strongly, as our <a href="/guides/sip-5000-per-month">₹5,000 SIP guide</a> shows.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

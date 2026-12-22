@@ -1,0 +1,89 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'How much will a ₹5,000 SIP become in 20 years?', a: 'You invest ₹12 lakh over 20 years. At an assumed 10% annual return it grows to about ₹38.3 lakh, and at 12% to about ₹50 lakh. These are illustrations, not guarantees; mutual fund returns vary.' },
+  { q: 'Is ₹5,000 a month enough to start a SIP?', a: 'Yes. Many funds allow SIPs from ₹500, so ₹5,000 is a solid start. What matters most is starting early and increasing the amount as your income rises, for example by 10% every year.' },
+  { q: 'What if markets fall after I start?', a: 'Falls are normal in equity funds. A SIP buys more units when prices are low, which helps long-term returns if you stay invested. Avoid stopping in panic; review the fund once or twice a year instead.' },
+  { q: 'Should I increase my SIP every year?', a: 'If your salary grows, increasing the SIP by 5 to 10% a year is one of the easiest ways to reach a bigger corpus without feeling a sudden jump in outflow.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'SIP of ₹5,000 a Month: What 10, 20 and 30 Years Can Do',
+      description: 'What a ₹5,000 monthly SIP can become in 10, 20 and 30 years at 8%, 10% and 12% assumed returns, with the power of starting early explained.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/sip-5000-per-month',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="SIP of ₹5,000 a Month: 10, 20 and 30 Year Growth"
+  description="What a ₹5,000 monthly SIP can become in 10, 20 and 30 years at 8%, 10% and 12% assumed returns, with the power of starting early explained."
+  heading="SIP of ₹5,000 a Month: What 10, 20 and 30 Years Can Do"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Run your own monthly amount, return assumption and time period.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Work backwards from a target amount to the monthly saving needed.' },
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Compare with a fixed deposit maturity value.' },
+    { title: 'Salary & Tax Calculator', href: '/tools/salary-calculator', description: 'See your in-hand salary to decide how much you can invest.' },
+  ]}
+>
+  <section>
+    <p>A ₹5,000 monthly SIP is where many Indian investors start: it fits a first salary, it is easy to automate, and over long periods compounding turns it into serious money. The catch is that time matters more than the amount. This guide shows the same ₹5,000 over 10, 20 and 30 years so you can see why starting at 25 beats starting at 35, even with the same monthly figure.</p>
+    <div class="callout"><p class="!mb-0"><strong>Key idea:</strong> at an assumed 10% return, ₹5,000 a month becomes about ₹10.3 lakh in 10 years, ₹38.3 lakh in 20 years and ₹1.14 crore in 30 years. The last decade adds more than the first two combined. Try your numbers in the <a href="/tools/sip-calculator">SIP Calculator</a>.</p></div>
+  </section>
+  <section>
+    <h2>The numbers: ₹5,000 a month at different returns</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Period</th><th>You invest</th><th>At 8%</th><th>At 10%</th><th>At 12%</th></tr></thead>
+      <tbody>
+        <tr><td>10 years</td><td>₹6,00,000</td><td>₹9,20,828</td><td>₹10,32,760</td><td>₹11,61,695</td></tr>
+        <tr><td>20 years</td><td>₹12,00,000</td><td>₹29,64,736</td><td>₹38,28,485</td><td>₹49,95,740</td></tr>
+        <tr><td>30 years</td><td>₹18,00,000</td><td>₹75,01,476</td><td>₹1,13,96,627</td><td>₹1,76,49,569</td></tr>
+      </tbody>
+    </table></div>
+    <p>Notice the pattern. In 10 years your own deposits are most of the final value. By 30 years at 10%, you put in ₹18 lakh and growth adds roughly ₹96 lakh. That is compounding: returns start earning their own returns, and the curve bends upward only if you give it years.</p>
+    <p>Returns are assumptions, not promises. Equity mutual funds have delivered varying returns across decades, and a bad final year can reduce the corpus. Use 8 to 10% for planning and treat anything above as a bonus.</p>
+  </section>
+  <section>
+    <h2>Starting early vs investing more</h2>
+    <p>Suppose two friends both invest ₹5,000 a month at an assumed 10%. One starts at 25 and stops at 45 (20 years, ₹12 lakh invested, about ₹38.3 lakh). The other starts at 35 and invests till 55, also 20 years and the same result. But if the early starter simply leaves the money invested till 55 without adding a rupee, the corpus keeps compounding for 10 more years and can roughly multiply by 2.6 at 10%. Time in the market is the one input you cannot buy later.</p>
+    <ul>
+      <li><strong>Step up yearly:</strong> raising ₹5,000 by 10% each year keeps pace with salary hikes and can add lakhs over 20 years.</li>
+      <li><strong>Automate on salary day:</strong> a SIP debit right after salary credit removes the monthly decision.</li>
+      <li><strong>Keep emergency money separate:</strong> 3 to 6 months of expenses in savings or FD, so a job gap never forces you to redeem the SIP in a fall.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Which fund, and what to watch</h2>
+    <p>For a first long-term SIP, many investors choose a diversified equity index fund or flexi-cap fund with a low expense ratio. Compare expense ratio, consistency across market cycles and portfolio overlap if you hold more than one fund; two funds holding the same stocks add paperwork, not diversification. Our <a href="/guides/sip-vs-fd">SIP vs FD guide</a> explains when a deposit is the better home for money, and the <a href="/tools/savings-goal">Savings Goal Planner</a> converts a target like ₹50 lakh into the monthly figure you need.</p>
+    <p class="text-sm text-gray-500">Educational content, not investment advice. Mutual fund investments are subject to market risks; read all scheme documents carefully.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'Which gives more return, FD or RD?', a: 'At the same interest rate, an FD on a lump sum earns more because the full amount earns interest from day one. An RD builds the amount gradually, so early instalments earn more than later ones. The rate is often similar; the timing of deposits creates the difference.' },
+  { q: 'Can I break an RD or FD early?', a: 'Usually yes, with a penalty of around 0.5 to 1% on the interest rate for the period completed. Some banks restrict partial withdrawal in RDs, so check before booking money you may need suddenly.' },
+  { q: 'Is RD interest taxable?', a: 'Yes, RD and FD interest are both taxed at your income tax slab rate each year, and TDS can apply above the threshold. Keep interest certificates for your tax return.' },
+  { q: 'What is better for an emergency fund?', a: 'A savings account for instant access plus an FD you can break if needed. An RD is better for building a goal amount month by month, like school fees or a festival budget.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'FD vs RD: Lump Sum or Monthly Deposit?',
+      description: 'FD vs RD compared with worked examples: lump sum vs monthly deposits, returns, tax, penalties and which to choose for goals and emergency funds.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/fd-vs-rd',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="FD vs RD: Which Deposit Suits Your Savings?"
+  description="FD vs RD compared with worked examples: lump sum vs monthly deposits, returns, tax, penalties and which to choose for goals and emergency funds."
+  heading="FD vs RD: Lump Sum or Monthly Deposit?"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Calculate fixed deposit maturity with quarterly compounding.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find the monthly saving needed for a target amount.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Compare long-term SIP growth with deposit returns.' },
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Check loan EMI before locking money into deposits.' },
+  ]}
+>
+  <section>
+    <p>Fixed deposits and recurring deposits are the two classic bank savings products in India, and people often ask which one is "better". They are built for different situations. An FD is for money you already have. An RD is for money you will save month by month. Comparing them fairly means looking at when the money goes in, not just the interest rate.</p>
+    <div class="callout"><p class="!mb-0"><strong>Simple rule:</strong> lump sum in hand, choose FD. Saving from monthly salary towards a goal, choose RD. Run both in the <a href="/tools/fd-calculator">FD Calculator</a> and <a href="/tools/savings-goal">Savings Goal Planner</a>.</p></div>
+  </section>
+  <section>
+    <h2>Worked example at 7% for 5 years</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Option</th><th>You deposit</th><th>Maturity value</th><th>Interest earned</th></tr></thead>
+      <tbody>
+        <tr><td>FD: ₹6,00,000 lump sum, 7%, 5 years</td><td>₹6,00,000</td><td>₹8,48,867</td><td>₹2,48,867</td></tr>
+        <tr><td>RD: ₹10,000 a month, 7%, 5 years</td><td>₹6,00,000</td><td>about ₹7,20,105</td><td>about ₹1,20,105</td></tr>
+      </tbody>
+    </table></div>
+    <p>Both deposit ₹6 lakh in total at the same 7% rate, yet the FD ends about ₹1.29 lakh ahead. The reason is simple: in the FD, all ₹6 lakh earns interest for all 5 years. In the RD, the last instalment earns almost no interest and the average balance is far lower. This does not make RD bad; most salaried people do not have ₹6 lakh sitting idle on day one.</p>
+    <p>A smaller example: ₹2,00,000 in an FD at 7% for 3 years matures to about ₹2,46,288. Saving roughly the same total through an RD of ₹5,556 a month for 36 months gives about ₹2,23,146. Again, timing explains the gap.</p>
+  </section>
+  <section>
+    <h2>Where each one fits</h2>
+    <ul>
+      <li><strong>Bonus, sale proceeds, maturity amount:</strong> FD, so the full sum starts earning immediately.</li>
+      <li><strong>Goal in 1 to 3 years from salary:</strong> RD, because it forces monthly discipline like a SIP but with a known maturity value.</li>
+      <li><strong>Emergency fund:</strong> savings account plus a breakable FD; avoid locking emergency money into an RD schedule.</li>
+      <li><strong>Senior citizens:</strong> many banks pay 0.25 to 0.5% extra on both FD and RD; compare the senior rate before booking.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Tax, penalties and safety</h2>
+    <p>Interest on both is taxed at your slab rate every year, even if paid at maturity, and banks deduct TDS above the applicable threshold. Premature closure usually reduces interest by about 0.5 to 1% for the period completed. Bank deposits are insured by DICGC up to ₹5 lakh per depositor per bank, covering principal and interest, so spreading very large deposits across banks is a sensible precaution.</p>
+    <p>For goals beyond 5 to 7 years, compare deposits with a mutual fund SIP using our <a href="/guides/sip-vs-fd">SIP vs FD guide</a>; inflation can quietly eat deposit returns after tax.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

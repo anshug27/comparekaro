@@ -1,0 +1,86 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'Is ₹20,000 enough for a good phone in India?', a: 'Yes. This budget usually gets a smooth 5G processor, a high-refresh display, decent main camera and all-day battery. Compromises are typically ultrawide camera quality, wireless charging and premium build materials.' },
+  { q: 'How much RAM and storage should I get?', a: 'Aim for at least 8 GB RAM and 128 GB storage at this price if available, especially if you keep the phone 3 years or more. 6 GB can work for light use but ages faster.' },
+  { q: 'Does 5G matter under ₹20,000?', a: 'If 5G is live in your area and you keep phones for years, yes. Check supported 5G bands for Indian networks rather than just the 5G logo on the box.' },
+  { q: 'How important are software updates?', a: 'Very. A phone with 3 years of Android updates and 4 years of security patches stays safe and smooth longer than a slightly faster phone abandoned after 1 year. Check the update promise before buying.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Best Phone Under ₹20,000: A Practical Buying Checklist',
+      description: 'How to choose the best phone under ₹20,000 in India: processor, display, camera, battery, software updates and 5G checks, without hype or fake rankings.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/best-phone-under-20000',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Best Phone Under ₹20,000 in India: What to Check Before Buying"
+  description="How to choose the best phone under ₹20,000 in India: processor, display, camera, battery, software updates and 5G checks, without hype or fake rankings."
+  heading="Best Phone Under ₹20,000: A Practical Buying Checklist"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Phone Comparison', href: '/compare', description: 'Compare phones side by side with specs and Amazon/Flipkart prices.' },
+    { title: 'Mobile Plan Finder', href: '/tools/plan-finder', description: 'Find a prepaid plan that suits your new phone usage.' },
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Check no-cost EMI maths before choosing instalments.' },
+    { title: 'Discount Calculator', href: '/tools/discount-calculator', description: 'Verify sale discounts and exchange offers.' },
+  ]}
+>
+  <section>
+    <p>Under ₹20,000 is the most competitive phone segment in India, and also the easiest place to be misled by headline specs: 108 MP cameras that take average photos, "gaming" processors that heat up, and big batteries with slow charging. Prices and models change every few weeks, so instead of a frozen ranking, this guide gives the checklist that separates a good ₹20,000 phone from a spec-sheet trap. Then compare current models and live prices in our <a href="/compare">Phone Comparison</a> tool.</p>
+    <div class="callout"><p class="!mb-0"><strong>Priority order:</strong> processor and software updates first, then display, battery and charging, then camera. A balanced phone beats one hero spec every time.</p></div>
+  </section>
+  <section>
+    <h2>The checklist that matters</h2>
+    <ul>
+      <li><strong>Processor:</strong> choose a recent mid-range 5G chip; check real gaming and heating reviews, not just benchmark screenshots. Avoid very old processors rebranded in new bodies.</li>
+      <li><strong>Display:</strong> AMOLED with 90 or 120 Hz refresh feels far smoother than 60 Hz LCD. Check peak brightness if you use the phone outdoors; around 1,000 nits or more helps in Indian sunlight.</li>
+      <li><strong>RAM and storage:</strong> 8 GB RAM and 128 GB storage is the sweet spot for 3-year use. Check whether storage is expandable and whether the SIM tray is hybrid.</li>
+      <li><strong>Battery and charging:</strong> 5,000 mAh or more with at least 33 W fast charging. Confirm whether the charger is in the box; buying one separately adds cost.</li>
+      <li><strong>Camera:</strong> megapixels matter least. Look for optical image stabilisation (OIS) on the main camera, good low-light samples and natural skin tones in reviews. Ultrawide cameras at this price are usually weak.</li>
+      <li><strong>Software:</strong> count promised Android upgrades and security patches. Fewer pre-installed apps and ads in the interface matter daily.</li>
+      <li><strong>5G bands and connectivity:</strong> verify Indian 5G band support, Wi-Fi standard, Bluetooth version and whether there is a headphone jack or microSD slot if you need them.</li>
+      <li><strong>Build and service:</strong> IP rating for splash resistance, Gorilla Glass type, and a service centre network in your city.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Match the phone to your use</h2>
+    <ul>
+      <li><strong>Gaming:</strong> strongest processor and cooling, high refresh display, large battery; accept average cameras.</li>
+      <li><strong>Camera and reels:</strong> OIS main camera, good video stabilisation, bright AMOLED; processor can be mid-tier.</li>
+      <li><strong>Parents or light use:</strong> clean software, loud speakers, big battery, simple interface and long updates over raw speed.</li>
+      <li><strong>Work and travel:</strong> dual SIM plus eSIM if offered, strong network bands, fast charging and good call quality.</li>
+    </ul>
+    <p>Watch the total cost, not just the sticker: case, tempered glass, charger if missing, and exchange value of your old phone. Verify sale maths with the <a href="/tools/discount-calculator">Discount Calculator</a> and EMI claims with the <a href="/tools/emi-calculator">EMI Calculator</a>, since "no-cost EMI" sometimes hides a processing fee.</p>
+    <p class="text-sm text-gray-500">Prices change frequently; check current Amazon and Flipkart prices in the comparison tool before buying. Some product links are affiliate links; see our privacy page.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

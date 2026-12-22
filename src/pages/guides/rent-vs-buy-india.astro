@@ -1,0 +1,83 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'Is renting throwing money away?', a: 'Not always. Rent buys flexibility and frees your down payment to invest. Buying builds equity but locks in EMI, maintenance, registration and interest costs. The better choice depends on price, rent, how long you will stay and loan rate.' },
+  { q: 'How long should I stay to make buying worthwhile?', a: 'As a rough guide, buying usually needs a stay of at least 7 to 10 years to absorb registration, stamp duty, brokerage and interest-heavy early EMIs. Shorter stays often favour renting.' },
+  { q: 'What is the price-to-rent check?', a: 'Divide the house price by annual rent. An ₹80 lakh home renting at ₹25,000 a month gives 80,00,000 / 3,00,000 = about 27. Ratios above roughly 25 to 30 usually mean renting is financially competitive, before emotions and stability.' },
+  { q: 'What costs do buyers forget?', a: 'Stamp duty and registration, home loan processing and insurance, maintenance charges, property tax, repairs and furnishing. Budget roughly 7 to 10% of price for purchase-side costs in many states.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Rent vs Buy in India: Run the Numbers Before You Decide',
+      description: 'Rent vs buy compared with an ₹80 lakh home, ₹25,000 rent and 10-year maths: EMI, equity built, rent paid, appreciation and the break-even checks.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/rent-vs-buy-india',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Rent vs Buy a House in India: Worked Example"
+  description="Rent vs buy compared with an ₹80 lakh home, ₹25,000 rent and 10-year maths: EMI, equity built, rent paid, appreciation and the break-even checks."
+  heading="Rent vs Buy in India: Run the Numbers Before You Decide"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Rent vs Buy Calculator', href: '/tools/rent-vs-buy', description: 'Compare total cost of renting and buying over 5 to 30 years.' },
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Calculate home loan EMI and total interest.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'See what investing the down payment could grow to.' },
+    { title: 'Loan Eligibility', href: '/tools/loan-eligibility', description: 'Check how much home loan you may qualify for.' },
+  ]}
+>
+  <section>
+    <p>"Rent is throwing money away" is the most repeated line in Indian house hunting, but it is only sometimes true. Buying builds equity and gives stability; renting gives flexibility and keeps your capital invested. The honest way to decide is to run both paths with the same time period and compare where you stand at the end.</p>
+    <div class="callout"><p class="!mb-0"><strong>Quick check:</strong> if the house price is more than about 25 to 30 times the annual rent, renting is usually financially competitive. Then verify with the <a href="/tools/rent-vs-buy">Rent vs Buy Calculator</a>.</p></div>
+  </section>
+  <section>
+    <h2>Worked example: ₹80 lakh home vs ₹25,000 rent, 10 years</h2>
+    <ul>
+      <li><strong>Buy:</strong> ₹16 lakh down payment (20%), ₹64 lakh loan at 8.5% for 20 years. EMI is about ₹55,541.</li>
+      <li><strong>Rent:</strong> ₹25,000 a month, rising 5% a year. Total rent over 10 years is about ₹37,73,368.</li>
+      <li><strong>House value:</strong> at an assumed 6% yearly appreciation, ₹80 lakh becomes about ₹1,43,26,782 in 10 years.</li>
+      <li><strong>Loan after 10 years:</strong> balance is about ₹44,79,605, so equity in the home is roughly ₹98,47,177 before selling costs.</li>
+      <li><strong>Renter investing:</strong> the ₹16 lakh down payment invested at an assumed 10% for 10 years becomes about ₹41,49,988, and the renter also avoids maintenance, property tax and registration costs, though the buyer paid higher monthly outflow than rent in early years.</li>
+    </ul>
+    <p>In this example buying builds more wealth on paper, mainly because appreciation applies to the full ₹80 lakh while the buyer invested only ₹16 lakh of own money, which is leverage working in their favour. Change the assumptions and the answer flips: at 3% appreciation, or rent of ₹18,000 for the same home, or a move in 4 years, renting often wins.</p>
+  </section>
+  <section>
+    <h2>Costs and risks on both sides</h2>
+    <ul>
+      <li><strong>Buying costs:</strong> stamp duty and registration, loan fees, maintenance society charges, property tax, repairs, insurance and furnishing.</li>
+      <li><strong>Renting costs:</strong> annual rent hikes, brokerage on moving, deposit locked with the landlord and less control over the home.</li>
+      <li><strong>Job mobility:</strong> if your city may change in 3 to 5 years, renting protects you from a forced sale.</li>
+      <li><strong>EMI discipline:</strong> buying forces saving through principal repayment; renters must actually invest the difference for the maths to work.</li>
+    </ul>
+    <p>Run your own price, rent, rate and stay period in the <a href="/tools/rent-vs-buy">Rent vs Buy Calculator</a>, check the EMI in the <a href="/tools/emi-calculator">EMI Calculator</a>, and read our <a href="/guides/home-loan-prepayment-vs-investing">prepayment vs investing guide</a> for what to do with extra money after buying.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

@@ -1,0 +1,85 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'Is it better to prepay a home loan or invest in SIP?', a: 'Prepaying earns a guaranteed, tax-free saving equal to your loan rate, about 8.5% in our example. A SIP may earn more over long periods but with market risk. Many households split the extra amount between both.' },
+  { q: 'Does prepayment reduce EMI or tenure?', a: 'Banks usually let you choose. Reducing tenure saves far more interest; reducing EMI helps monthly cash flow. If your income is stable, tenure reduction is normally the better maths.' },
+  { q: 'Are there prepayment charges on home loans?', a: 'For floating-rate home loans to individuals, RBI rules generally bar foreclosure and prepayment charges. Fixed-rate loans can differ, so confirm with your bank before paying.' },
+  { q: 'Should I keep an emergency fund before prepaying?', a: 'Yes. Keep 3 to 6 months of expenses liquid first. Money prepaid into a loan cannot be withdrawn in an emergency, while an emergency fund prevents costly personal loans.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Home Loan Prepayment vs Investing: Where Should Extra Money Go?',
+      description: 'Prepay your home loan or invest the extra amount? Worked example on a ₹50 lakh loan at 8.5% with ₹10,000 extra a month, plus tax and liquidity checks.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/home-loan-prepayment-vs-investing',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Home Loan Prepayment vs Investing: What to Do With Extra Money"
+  description="Prepay your home loan or invest the extra amount? Worked example on a ₹50 lakh loan at 8.5% with ₹10,000 extra a month, plus tax and liquidity checks."
+  heading="Home Loan Prepayment vs Investing: Where Should Extra Money Go?"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'See EMI, total interest and amortisation for your loan.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate SIP growth for the same extra amount.' },
+    { title: 'Loan Comparison', href: '/tools/loan-compare', description: 'Compare loan offers and rates side by side.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Plan monthly saving for other goals alongside the loan.' },
+  ]}
+>
+  <section>
+    <p>Every home loan borrower with a salary hike or bonus faces this question: prepay the loan, or invest the extra money? Prepayment gives a guaranteed saving equal to your loan interest rate. Investing can earn more, but with risk and tax. The right answer depends on your loan rate, tax bracket, emergency fund and how long you will stay invested.</p>
+    <div class="callout"><p class="!mb-0"><strong>Rule of thumb:</strong> prepaying an 8.5% loan is like earning 8.5% guaranteed and tax-free. Invest instead only if you can stay invested 7+ years and accept market falls. Compare both paths with the <a href="/tools/emi-calculator">EMI Calculator</a> and <a href="/tools/sip-calculator">SIP Calculator</a>.</p></div>
+  </section>
+  <section>
+    <h2>Worked example: ₹50 lakh loan, 8.5%, 20 years, ₹10,000 extra</h2>
+    <p>The EMI on ₹50,00,000 at 8.5% for 20 years is about ₹43,391, and total interest over the full term is about ₹54,13,879, more than the loan itself. Now compare two uses of an extra ₹10,000 a month.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Choice</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Prepay ₹10,000 extra monthly</td><td>Loan closes in about 155 months (12 years 11 months) instead of 240; interest falls to about ₹32,75,630, saving roughly ₹21.4 lakh</td></tr>
+        <tr><td>Invest ₹10,000 monthly SIP at assumed 11%</td><td>About ₹34,28,072 in 155 months on ₹15,50,000 invested; about ₹87,35,731 if continued the full 20 years, but returns are not guaranteed</td></tr>
+      </tbody>
+    </table></div>
+    <p>Prepayment wins on certainty: the ₹21.4 lakh interest saving is locked in the moment you pay, and the loan ends almost 7 years early. The SIP can create a larger corpus if markets cooperate, but a fall near the time you need the money changes the picture, and capital gains tax applies on redemption.</p>
+  </section>
+  <section>
+    <h2>Checks before you decide</h2>
+    <ul>
+      <li><strong>Emergency fund first:</strong> 3 to 6 months of expenses in savings or FD before aggressive prepayment.</li>
+      <li><strong>Expensive debt first:</strong> credit card or personal loan balances at 12 to 40% should be cleared before both prepayment and investing.</li>
+      <li><strong>Tax angle:</strong> under the old regime, home loan interest deduction up to ₹2 lakh for a self-occupied house reduces the effective cost of the loan, which slightly weakens the prepayment case. Under the new regime this deduction is generally not available for self-occupied property.</li>
+      <li><strong>Tenure vs EMI:</strong> when prepaying, choose tenure reduction to maximise interest saved, unless cash flow is tight.</li>
+      <li><strong>Split strategy:</strong> half prepay, half invest is a popular middle path; the loan shrinks faster while investments keep compounding.</li>
+    </ul>
+    <p>Also read our <a href="/guides/home-loan-emi-50-lakh">₹50 lakh EMI guide</a> for how rate and tenure change the EMI, and check whether refinancing to a lower rate beats both options using the <a href="/tools/loan-compare">Loan Comparison</a> tool.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>

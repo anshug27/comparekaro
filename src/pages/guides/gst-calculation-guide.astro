@@ -1,0 +1,95 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  { q: 'How do I add 18% GST to ₹5,000?', a: 'GST amount is 5,000 x 18 / 100 = ₹900. Total invoice value is ₹5,900. For a sale within the same state this splits as CGST ₹450 plus SGST ₹450.' },
+  { q: 'How do I remove GST from an inclusive price?', a: 'Divide by 1 plus the rate. For ₹5,900 inclusive of 18% GST, base price is 5,900 / 1.18 = ₹5,000 and GST is ₹900. Do not simply subtract 18% of 5,900, which gives the wrong answer.' },
+  { q: 'What is the difference between CGST, SGST and IGST?', a: 'Sales within one state attract CGST plus SGST, half each. Sales between states attract IGST at the full rate. The total tax is the same; only the split and credit flow differ.' },
+  { q: 'Which GST rate applies to my product or service?', a: 'Rates are set by HSN or SAC code, commonly 0, 5, 12, 18 or 28%, with some items at special rates or cess. Check the official rate notification for your code before invoicing.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'GST Calculation Guide: Add or Remove GST Correctly',
+      description: 'How to calculate GST in India: add GST to a price, remove GST from an inclusive price, CGST/SGST vs IGST split, with worked examples at 5, 12, 18 and 28%.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/gst-calculation-guide',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="GST Calculation Guide: Add or Remove GST With Examples"
+  description="How to calculate GST in India: add GST to a price, remove GST from an inclusive price, CGST/SGST vs IGST split, with worked examples at 5, 12, 18 and 28%."
+  heading="GST Calculation Guide: Add or Remove GST Correctly"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'GST Calculator', href: '/tools/gst-calculator', description: 'Add or remove GST instantly for any amount and rate.' },
+    { title: 'Percentage Calculator', href: '/tools/percentage-calculator', description: 'Quick percentage maths for discounts and margins.' },
+    { title: 'Discount Calculator', href: '/tools/discount-calculator', description: 'Final price after discount, before or after tax.' },
+    { title: 'Invoice Generator', href: '/tools/invoice-generator', description: 'Create a GST-ready invoice for your business.' },
+  ]}
+>
+  <section>
+    <p>GST maths is simple, but two mistakes are extremely common: subtracting the percentage from an inclusive price instead of dividing, and splitting CGST/SGST on an inter-state sale. This guide covers adding GST, removing GST and the CGST, SGST and IGST split with rupee examples you can verify in our <a href="/tools/gst-calculator">GST Calculator</a>.</p>
+    <div class="callout"><p class="!mb-0"><strong>Formulas:</strong> price excluding GST x rate / 100 = GST amount. Price including GST / (1 + rate/100) = base price. The second formula is where most errors happen.</p></div>
+  </section>
+  <section>
+    <h2>Adding GST to a price</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Base price</th><th>GST rate</th><th>GST amount</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>₹1,000</td><td>18%</td><td>₹180</td><td>₹1,180</td></tr>
+        <tr><td>₹5,000</td><td>18%</td><td>₹900</td><td>₹5,900</td></tr>
+        <tr><td>₹999</td><td>12%</td><td>₹119.88</td><td>₹1,118.88</td></tr>
+        <tr><td>₹25,000</td><td>28%</td><td>₹7,000</td><td>₹32,000</td></tr>
+      </tbody>
+    </table></div>
+    <p>Example: a freelancer charges ₹5,000 for a design job at 18% GST. The invoice shows ₹5,000 plus ₹900 GST, total ₹5,900. If client and freelancer are in the same state, the ₹900 splits into CGST ₹450 and SGST ₹450. If they are in different states, it is IGST ₹900.</p>
+  </section>
+  <section>
+    <h2>Removing GST from an inclusive price</h2>
+    <p>MRP and many quoted prices already include GST. To find the base price, divide by 1 plus the rate:</p>
+    <ul>
+      <li>₹1,180 inclusive of 18%: base = 1,180 / 1.18 = ₹1,000; GST = ₹180.</li>
+      <li>₹5,900 inclusive of 18%: base = ₹5,000; GST = ₹900.</li>
+      <li>₹1,120 inclusive of 12%: base = 1,120 / 1.12 = ₹1,000; GST = ₹120.</li>
+    </ul>
+    <p>The common error is taking 18% of ₹5,900, which is ₹1,062, and calling the rest the base price. That overstates GST by ₹162 and breaks input tax credit matching.</p>
+  </section>
+  <section>
+    <h2>CGST, SGST, IGST and input credit</h2>
+    <ul>
+      <li><strong>Intra-state sale:</strong> CGST + SGST, half the rate each (9% + 9% for 18%).</li>
+      <li><strong>Inter-state sale:</strong> IGST at the full rate (18%).</li>
+      <li><strong>Input tax credit:</strong> registered businesses generally claim credit for GST paid on purchases against GST collected on sales, so the tax sticks mainly at final consumption.</li>
+      <li><strong>Rate selection:</strong> depends on HSN/SAC classification; common slabs are 0, 5, 12, 18 and 28%, plus cess on some goods.</li>
+    </ul>
+    <p>Use the <a href="/tools/gst-calculator">GST Calculator</a> for instant add/remove calculations and the <a href="/tools/invoice-generator">Invoice Generator</a> when you need a clean bill.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </section>
+</GuideLayout>
