@@ -1,17 +1,29 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
   name: 'SIP Calculator',
   url: 'https://comparekaro.download/tools/sip-calculator',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Any',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   description: 'Free SIP calculator to estimate your mutual fund returns. Calculate wealth growth from monthly SIP investments.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'Is SIP better than FD?', acceptedAnswer: { '@type': 'Answer', text: 'Over long periods (10+ years), equity SIPs have historically given higher returns (12-15%) compared to FDs (6-7%). However, SIP returns are market-linked and not guaranteed, while FD returns are fixed.' } },
+        { '@type': 'Question', name: 'Can I stop my SIP anytime?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, SIPs can be stopped anytime without any penalty. There is no lock-in period for regular mutual fund SIPs (except ELSS which has a 3-year lock-in).' } },
+      ],
+    },
+  ],
 };
 ---
 
@@ -143,6 +155,13 @@ const schema = {
       <p>Yes, SIPs can be stopped anytime without any penalty. There is no lock-in period for regular mutual fund SIPs (except ELSS which has a 3-year lock-in).</p>
     </div>
   </section>
+
+  <RelatedLinks links={[
+      { title: 'SIP vs FD Guide', href: '/guides/sip-vs-fd', description: 'Worked example, risk, tax and liquidity compared.' },
+      { title: '₹5,000 SIP for 30 Years', href: '/guides/sip-5000-per-month', description: 'What a small monthly SIP can become over time.' },
+      { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Fixed deposit maturity with quarterly compounding.' },
+      { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Monthly amount needed to reach your target.' },
+    ]} />
 
   <script>
     function formatINR(num: number): string {

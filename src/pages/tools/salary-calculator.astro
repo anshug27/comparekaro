@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -187,6 +188,13 @@ const schema = {
     </div>
 
   </section>
+
+  <RelatedLinks links={[
+      { title: 'CTC to In-Hand Guide', href: '/guides/ctc-to-in-hand-salary', description: 'Why ₹12 lakh CTC is not ₹1 lakh a month.' },
+      { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Invest part of your salary monthly.' },
+      { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Check loan EMI against your income.' },
+      { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Set a monthly savings target.' },
+    ]} />
 
   <script>
     const f = id => document.getElementById(id);

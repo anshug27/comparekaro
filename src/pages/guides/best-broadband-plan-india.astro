@@ -1,0 +1,175 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'How much broadband speed does a household need?',
+    a: 'As a rough guide, a single user browsing and streaming may be fine at lower speeds, while a family with several people streaming, studying and working from home usually needs much more. Count simultaneous users and video calls, not just total people in the house.',
+  },
+  {
+    q: 'What is FUP in a broadband plan?',
+    a: 'FUP means fair usage policy: a data limit after which speed may be reduced for the rest of the billing period, even on plans marketed as unlimited. Always check the FUP limit and the reduced speed after it.',
+  },
+  {
+    q: 'How do I compare broadband plans fairly?',
+    a: 'Compare cost per Mbps, cost per day over the plan validity, data or FUP limit, router and installation charges, and service reliability in your area. A cheaper headline price can cost more once installation, router rental and taxes are added.',
+  },
+  {
+    q: 'Is a faster plan always better value?',
+    a: 'Not always. If your household rarely uses the extra speed, a slower, cheaper and reliable plan can be better value. Extra speed helps most when many devices are active at once or large downloads and uploads are frequent.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'How to Choose the Best Broadband Plan in India',
+      description: 'Criteria to choose a broadband plan in India: speed by household size and work from home, FUP, cost per Mbps, cost per day, router charges and reliability.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/best-broadband-plan-india',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Best Broadband Plan India - How to Choose by Speed and Cost"
+  description="How to choose the best broadband plan in India: speed by household size and WFH, FUP, cost per Mbps, cost per day, router charges and reliability."
+  heading="How to Choose the Best Broadband Plan in India"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Broadband Compare', href: '/tools/broadband-compare', description: 'Compare broadband plans by speed, data and monthly cost.' },
+    { title: 'Speed Test', href: '/tools/speed-test', description: 'Test your current internet speed before upgrading.' },
+    { title: 'Plan Finder', href: '/tools/plan-finder', description: 'Find mobile and broadband plans that fit your usage.' },
+    { title: 'Discount Calculator', href: '/tools/discount-calculator', description: 'Work out the real price after discounts and offers.' },
+  ]}
+>
+  <section>
+    <p>
+      Broadband ads lead with one big number — speed — but the best plan for your home depends on how many
+      people use it at once, whether anyone works from home, how much data you actually consume, and how
+      reliable the provider is on your street. A plan that is perfect for a single person in a flat can
+      struggle in a family home with classes, calls and streaming running together.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> first fix the speed your household needs at peak time, then compare
+        plans that meet it by total cost, FUP and reliability — not headline price alone. Start with the
+        <a href="/tools/broadband-compare">Broadband Compare</a> tool.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 1: Pick speed by household size and work from home</h2>
+    <ul>
+      <li><strong>1–2 light users:</strong> browsing, messaging and one stream at a time need the least speed. Paying for very high speed here is often wasted.</li>
+      <li><strong>Family use:</strong> several phones, a TV streaming in HD or 4K and children studying online at the same time need a clear step up, because speed is shared across devices.</li>
+      <li><strong>Work from home:</strong> video calls need stable upload speed as well as download speed. Two people on calls while others stream is a common peak-load test.</li>
+      <li><strong>Creators and large downloads:</strong> uploading videos, cloud backups and game downloads benefit from higher speed, especially symmetric upload where available.</li>
+    </ul>
+    <p>
+      Test what you get today with the <a href="/tools/speed-test">Speed Test</a> at your busiest hour.
+      If calls freeze at peak time but work at midnight, you need more capacity or a more reliable
+      provider, not just a bigger number on paper.
+    </p>
+  </section>
+
+  <section>
+    <h2>Step 2: Check data and FUP, not just “unlimited”</h2>
+    <p>
+      Many plans are sold as unlimited but carry a fair usage policy (FUP): after a monthly data limit,
+      speed may drop sharply until the next cycle. Before choosing, check:
+    </p>
+    <ul>
+      <li>The FUP data limit in GB per month, if any.</li>
+      <li>The reduced speed after FUP — a small drop is manageable; a drop to very low speed is not.</li>
+      <li>Whether data top-ups are available and what they cost.</li>
+      <li>Your real monthly usage from your current provider app or router statistics, if available.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Step 3: Compare cost per Mbps and cost per day</h2>
+    <p>
+      Two simple ratios make plans comparable. Cost per Mbps divides monthly price by speed; cost per day
+      divides total price by validity days. The figures below are illustrative examples only, not real
+      provider plans:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Illustrative example</th><th>Monthly price</th><th>Speed</th><th>Cost per Mbps</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Example A</td><td>₹599</td><td>100 Mbps</td><td>₹5.99 per Mbps</td></tr>
+          <tr><td>Example B</td><td>₹799</td><td>200 Mbps</td><td>₹4.00 per Mbps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Example B is better value per unit of speed, but only if your household can use 200 Mbps. If you
+      never exceed 100 Mbps, Example A still costs ₹200 less every month. For long-validity plans, also
+      divide the total payable — including taxes and charges — by the number of days to get a true cost
+      per day, and weigh the risk of being locked in if service disappoints.
+    </p>
+  </section>
+
+  <section>
+    <h2>Step 4: Add router, installation and other charges</h2>
+    <ul>
+      <li><strong>Installation and activation:</strong> one-time charges, sometimes waived on longer plans.</li>
+      <li><strong>Router:</strong> free, rented monthly, refundable deposit, or bought outright. A rented router adds to every month's real cost.</li>
+      <li><strong>Taxes:</strong> check whether quoted prices include GST.</li>
+      <li><strong>Lock-in and refunds:</strong> long prepaid plans are cheaper per day but may not refund unused months if you move or service is poor.</li>
+      <li><strong>Bundled extras:</strong> OTT subscriptions or landline add value only if you would otherwise pay for them.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Step 5: Judge service reliability locally</h2>
+    <p>
+      Broadband quality is local. The same provider can be excellent in one colony and poor in another,
+      depending on fibre layout, local equipment and support. Before committing to a long plan:
+    </p>
+    <ol>
+      <li>Ask neighbours in your building or street which provider they use and how often it goes down.</li>
+      <li>Check how complaints are raised and typical resolution time in your area.</li>
+      <li>Start with a monthly plan if unsure, then move to a longer, cheaper validity once service proves reliable.</li>
+      <li>Confirm feasibility at your exact address before paying; coverage maps are approximate.</li>
+    </ol>
+    <p>
+      Then shortlist plans that meet your speed and data needs in
+      <a href="/tools/broadband-compare">Broadband Compare</a> and compare their total cost, not just the
+      advertised monthly price.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide explains how to compare plans and does not recommend a specific provider. Plan prices,
+      speeds and FUP limits change often and vary by city; verify current details with the provider
+      before subscribing.
+    </p>
+  </section>
+</GuideLayout>

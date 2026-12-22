@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import { plans, operators, operatorColors } from '../../data/plans';
 
@@ -132,6 +133,13 @@ const schema = {
       <p><em>Plan data is automatically updated from official sources twice per week. Prices and benefits may vary by telecom circle. Always verify with the operator's app before recharging.</em></p>
     </div>
   </section>
+
+  <RelatedLinks links={[
+      { title: 'Prepaid Plan Under ₹299', href: '/guides/prepaid-plan-under-299', description: 'Cost per day and per GB explained with examples.' },
+      { title: 'Broadband Comparison', href: '/tools/broadband-compare', description: 'Compare home broadband plans and speeds.' },
+      { title: 'Phone Comparison', href: '/compare', description: 'Compare phones with Amazon and Flipkart prices.' },
+      { title: 'OTT Comparison', href: '/tools/ott-compare', description: 'Compare streaming plans and prices.' },
+    ]} />
 
   <script define:vars={{ plans, operatorColors }}>
     function formatINR(num) {

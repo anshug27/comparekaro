@@ -1,0 +1,174 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'What is the main difference between PPF and EPF?',
+    a: 'PPF is a voluntary, government-backed savings scheme you open yourself, with a 15-year term and a deposit limit of ₹1.5 lakh a year. EPF is for salaried employees, where both you and your employer contribute from salary, and the interest rate is declared each year.',
+  },
+  {
+    q: 'How much does ₹1.5 lakh a year become in 15 years?',
+    a: 'You invest ₹22.5 lakh in total. At an assumed 7.1% a year it grows to about ₹40.68 lakh, and at an assumed 8.5% to about ₹45.95 lakh. These are illustrations using assumed rates, not guarantees; PPF and EPF rates can change over time.',
+  },
+  {
+    q: 'Can I have both PPF and EPF?',
+    a: 'Yes. Many salaried people have EPF through their job and also open a PPF account for extra long-term, government-backed savings. Self-employed people generally cannot join EPF on their own, but can open PPF.',
+  },
+  {
+    q: 'Is PPF interest tax-free?',
+    a: 'In general, PPF interest and maturity proceeds are tax-free, and deposits may qualify for deduction under the old tax regime within limits. EPF tax treatment depends on contribution size, interest and withdrawal timing. Tax rules change, so check current rules for your situation.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'PPF vs EPF: Which Retirement Savings Option Suits You?',
+      description: 'PPF vs EPF explained with a ₹1.5 lakh a year, 15-year worked example, plus who can join, limits, tax notes and how to choose.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/ppf-vs-epf',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="PPF vs EPF - Difference, Returns Example and Tax"
+  description="PPF vs EPF compared with a ₹1.5 lakh/year, 15-year example. Who gets which, deposit limits, interest, tax notes and a simple way to choose."
+  heading="PPF vs EPF: Which Retirement Savings Option Suits You?"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Calculate fixed deposit maturity with quarterly compounding.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate mutual fund SIP growth for your monthly amount and time period.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find how much to save monthly to reach a target amount.' },
+    { title: 'Salary & Tax Calculator', href: '/tools/salary-calculator', description: 'Compare old vs new tax regime on your salary income.' },
+  ]}
+>
+  <section>
+    <p>
+      PPF and EPF are two of the most trusted long-term savings options in India, and both are backed by
+      the government system rather than the stock market. They look similar — regular deposits, interest
+      credited each year, a retirement focus — but they are built for different people. One you choose and
+      open yourself; the other comes with a salaried job.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> if you are salaried, EPF usually happens automatically through your
+        employer. PPF is an extra, voluntary account anyone eligible can open for long-term savings.
+        Many people hold both.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worked example: ₹1.5 lakh a year for 15 years</h2>
+    <p>
+      To compare fairly, imagine depositing ₹1,50,000 every year for 15 years. Total invested is
+      ₹22,50,000 either way. The table uses two assumed annual rates for illustration. These rates are
+      assumptions for the example, not guarantees — PPF rates are reviewed by the government and EPF
+      rates are declared each year, so the actual rate in any future year may differ.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Assumed rate</th><th>You invest</th><th>Final value</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>7.1% a year</td><td>₹22,50,000</td><td>≈ ₹40,68,000</td><td>≈ ₹18,18,000</td></tr>
+          <tr><td>8.5% a year</td><td>₹22,50,000</td><td>≈ ₹45,95,000</td><td>≈ ₹23,45,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The gap shows why the declared rate matters over a long period: about 1.4 percentage points a year
+      adds roughly ₹5.27 lakh over 15 years on the same deposits in this illustration. It also shows the
+      power of staying invested — deposits of ₹22.5 lakh roughly double at these assumed rates because
+      interest itself earns interest.
+    </p>
+  </section>
+
+  <section>
+    <h2>How PPF works</h2>
+    <ul>
+      <li><strong>Voluntary:</strong> you open the account yourself at a bank or post office; no employer is needed, so salaried, self-employed and others can use it.</li>
+      <li><strong>Government-backed:</strong> PPF is a government small-savings scheme, so it is generally seen as low risk compared with market products.</li>
+      <li><strong>15-year term:</strong> the account runs for 15 years and can be extended in blocks after that, with or without further deposits, as per rules.</li>
+      <li><strong>Deposit limit:</strong> up to ₹1.5 lakh a year, with a small minimum deposit needed to keep the account active.</li>
+      <li><strong>Tax-free interest:</strong> in general, PPF interest and maturity are tax-free, and deposits may be eligible for deduction under the old tax regime within overall limits.</li>
+      <li><strong>Liquidity:</strong> partial withdrawals and loans are allowed only after certain years and within limits, so treat it as long-term money.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How EPF works</h2>
+    <ul>
+      <li><strong>For salaried employees:</strong> EPF is linked to your job. You generally cannot open it on your own if you are self-employed.</li>
+      <li><strong>Employer plus employee:</strong> both you and your employer contribute a share linked to your salary, which is a key advantage — part of the deposit is not coming from your take-home pay alone. A portion of the employer share generally goes towards pension (EPS) as per rules.</li>
+      <li><strong>Rate declared yearly:</strong> the EPF interest rate is declared each year, so it is not fixed for the whole period when you start.</li>
+      <li><strong>Continuity:</strong> your EPF account is meant to continue across jobs when transferred properly, rather than being withdrawn at every job change.</li>
+      <li><strong>Withdrawals:</strong> partial withdrawals are allowed for specified purposes and conditions, and full withdrawal rules depend on retirement, unemployment duration and other criteria.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>PPF vs EPF at a glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>PPF</th><th>EPF</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Who gets it</td><td>Anyone eligible who opens it</td><td>Salaried employees via employer</td></tr>
+          <tr><td>Who contributes</td><td>You alone</td><td>You and your employer</td></tr>
+          <tr><td>Deposit limit</td><td>₹1.5 lakh a year</td><td>Linked to salary and rules</td></tr>
+          <tr><td>Term</td><td>15 years, extendable</td><td>Till retirement / as per rules</td></tr>
+          <tr><td>Interest rate</td><td>Reviewed by government</td><td>Declared each year</td></tr>
+          <tr><td>Tax on interest</td><td>Generally tax-free</td><td>Depends on amount and rules</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Tax notes here are general information only. EPF taxation can depend on how much is contributed,
+      interest earned above thresholds, and when you withdraw. PPF deduction benefits depend on which tax
+      regime you choose. Check current rules or take tax advice before making a large decision based only
+      on tax.
+    </p>
+  </section>
+
+  <section>
+    <h2>So, which one should you choose?</h2>
+    <ol>
+      <li><strong>You are salaried:</strong> keep EPF going and transfer it when you change jobs. Add PPF if you want extra government-backed, tax-free-interest savings beyond EPF.</li>
+      <li><strong>You are self-employed or freelance:</strong> PPF is usually the accessible option of the two for steady long-term savings.</li>
+      <li><strong>You may need the money soon:</strong> neither is ideal for near-term goals because withdrawals are restricted. Keep emergency money separately, for example in savings or an FD, and compare using the <a href="/tools/fd-calculator">FD Calculator</a>.</li>
+      <li><strong>You want higher growth potential:</strong> PPF and EPF prioritise stability. For long goals you may also consider market options, understanding the risk, using the <a href="/tools/sip-calculator">SIP Calculator</a> for illustrations.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is educational and not investment or tax advice. Interest rates, limits and tax rules can
+      change; verify current PPF and EPF rules from official sources before investing or withdrawing.
+    </p>
+  </section>
+</GuideLayout>

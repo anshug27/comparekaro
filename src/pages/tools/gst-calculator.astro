@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -179,6 +180,13 @@ const schema = {
     </div>
 
   </section>
+
+  <RelatedLinks links={[
+      { title: 'GST Calculation Guide', href: '/guides/gst-calculation-guide', description: 'Add or remove GST, CGST/SGST/IGST examples.' },
+      { title: 'Invoice Generator', href: '/tools/invoice-generator', description: 'Create a GST-ready invoice for free.' },
+      { title: 'Percentage Calculator', href: '/tools/percentage-calculator', description: 'Quick percentage increase, decrease and share.' },
+      { title: 'Discount Calculator', href: '/tools/discount-calculator', description: 'Final price after discount and GST.' },
+    ]} />
 
   <script>
     const f = id => document.getElementById(id);

@@ -1,0 +1,178 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'What are the main ways to invest in gold in India?',
+    a: 'The main options are physical gold such as jewellery, coins and bars, digital gold bought through apps, gold ETFs and gold mutual funds, and Sovereign Gold Bonds when the government issues them. Each differs in cost, purity, storage and ease of selling.',
+  },
+  {
+    q: 'How much could ₹1 lakh in gold become in 8 years?',
+    a: 'It depends entirely on gold prices, which are not guaranteed. Purely as illustration, ₹1 lakh growing at an assumed 8% a year becomes about ₹1,85,093 in 8 years, at 10% about ₹2,14,359, and at 12% about ₹2,47,596. Actual gold returns can be lower, flat or negative over some periods.',
+  },
+  {
+    q: 'Why is jewellery usually a poor pure investment?',
+    a: 'Jewellery carries making charges and sometimes wastage charges that you generally do not recover when selling. You pay for design and craftsmanship, so the resale value is mainly the gold content, which means gold prices must rise enough just to cover those charges.',
+  },
+  {
+    q: 'Are Sovereign Gold Bonds always available?',
+    a: 'No. Sovereign Gold Bonds are issued by the government in tranches from time to time, so availability depends on government issues. When no issue is open, you may only be able to buy existing bonds from the secondary market, if listed and available.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Gold Investment Options in India: Physical, Digital, ETF and SGB',
+      description: 'Gold investment options in India compared with a ₹1 lakh, 8-year illustration, plus making charges, purity, SGB availability and tax in general.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/gold-investment-options-india',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Gold Investment Options India - Physical vs Digital vs ETF vs SGB"
+  description="Gold investment options in India compared: physical, digital gold, gold ETF/mutual fund and SGB, with a ₹1 lakh, 8-year illustration and tax notes."
+  heading="Gold Investment Options in India: Physical, Digital, ETF and SGB"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Gold & Silver Price', href: '/tools/gold-silver-price', description: 'Check current gold and silver prices before buying.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate mutual fund SIP growth for your monthly amount and time period.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find how much to save monthly to reach a target amount.' },
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Calculate fixed deposit maturity with quarterly compounding.' },
+  ]}
+>
+  <section>
+    <p>
+      Gold holds a special place in Indian households — jewellery for weddings, coins for festivals, and
+      increasingly, paper and digital forms bought purely as investment. The form you choose matters as
+      much as the gold price itself, because making charges, purity, storage and taxes can quietly eat a
+      large part of your return.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> buy jewellery to wear and enjoy; for pure investment, compare
+        low-cost forms such as gold ETFs, gold mutual funds or Sovereign Gold Bonds when available.
+        Check today's rate in the <a href="/tools/gold-silver-price">Gold &amp; Silver Price</a> tool.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Illustration: ₹1 lakh over 8 years</h2>
+    <p>
+      Gold prices move with global markets, currency and demand, and returns are not guaranteed. The table
+      is only an illustration of compounding at assumed rates, before charges and tax — not a forecast of
+      gold prices.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Assumed growth</th><th>You invest</th><th>Value in 8 years</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8% a year</td><td>₹1,00,000</td><td>₹1,85,093</td><td>₹85,093</td></tr>
+          <tr><td>10% a year</td><td>₹1,00,000</td><td>₹2,14,359</td><td>₹1,14,359</td></tr>
+          <tr><td>12% a year</td><td>₹1,00,000</td><td>₹2,47,596</td><td>₹1,47,596</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Your actual outcome depends on the price you buy at, the price when you sell, and the costs of the
+      form you hold. Making charges on jewellery, spreads on digital gold, or fund expenses all reduce
+      the amount you finally keep.
+    </p>
+  </section>
+
+  <section>
+    <h2>Physical gold: jewellery, coins and bars</h2>
+    <ul>
+      <li><strong>Jewellery:</strong> making charges, and sometimes wastage charges, are added to the gold value and are generally not recovered on resale. Beautiful to wear, expensive as a pure investment.</li>
+      <li><strong>Coins and bars:</strong> usually lower making charges than jewellery and purity is stated, such as 22K or 24K. Still check the premium over the prevailing gold rate.</li>
+      <li><strong>Purity:</strong> look for BIS hallmarking on jewellery and buy from reputed sellers with a proper invoice showing weight, purity and charges.</li>
+      <li><strong>Storage and safety:</strong> physical gold needs safe storage; a bank locker costs rent, and theft or loss is your risk.</li>
+      <li><strong>Selling:</strong> jewellers generally buy back based on gold content and current rate, after deductions as per their policy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Digital gold</h2>
+    <ul>
+      <li><strong>Convenience:</strong> buy small amounts through apps and accumulate gradually, without visiting a shop.</li>
+      <li><strong>Costs:</strong> there is generally a spread between buying and selling prices, and GST may apply on purchase. Compare the effective rate with the market gold rate.</li>
+      <li><strong>Regulation:</strong> digital gold is not regulated in the same way as securities or mutual funds, so the provider's credibility and vaulting arrangements matter.</li>
+      <li><strong>Delivery:</strong> some providers allow conversion to physical gold, usually with extra charges.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Gold ETF and gold mutual funds</h2>
+    <ul>
+      <li><strong>Gold ETF:</strong> units traded on the stock exchange, backed by physical gold held by the fund. You need a demat and trading account, and there are brokerage and annual charges to consider.</li>
+      <li><strong>Gold mutual fund:</strong> invests mainly in gold ETFs and can be bought like other mutual funds, including through SIP, without a demat account.</li>
+      <li><strong>Purity and storage:</strong> no purity worries or locker needed; the fund holds the gold.</li>
+      <li><strong>Costs:</strong> expense ratios apply, so returns track gold prices minus fund costs.</li>
+      <li><strong>Liquidity:</strong> generally easy to sell on market or business days at prices linked to gold.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sovereign Gold Bonds (SGB)</h2>
+    <ul>
+      <li><strong>Government-issued:</strong> SGBs are issued by the government in tranches, so availability depends on government issues — they are not always open for subscription.</li>
+      <li><strong>Interest plus gold price:</strong> SGBs have generally paid a fixed interest on the initial investment in addition to tracking gold prices, as per the terms of each issue.</li>
+      <li><strong>Tenure:</strong> long tenure with exit options after certain years as per issue terms; listed bonds may be tradable in the secondary market, sometimes at prices different from gold value.</li>
+      <li><strong>No storage or purity issue:</strong> held in demat or certificate form.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tax, in general</h2>
+    <p>
+      Gold gains are generally taxed as capital gains, with treatment depending on the form, holding period
+      and rules in force when you sell. SGB maturity redemption for individuals has generally had specific
+      tax treatment, while interest is taxed as income. GST generally applies on physical and digital gold
+      purchases. Tax rules change, so verify current treatment before a large purchase or sale.
+    </p>
+  </section>
+
+  <section>
+    <h2>Which form should you choose?</h2>
+    <ol>
+      <li><strong>For wearing or gifting:</strong> hallmarked jewellery from a reputed seller, accepting making charges as the cost of design.</li>
+      <li><strong>For regular investment:</strong> a gold mutual fund SIP or gold ETF is usually simpler and lower cost than accumulating physical gold.</li>
+      <li><strong>For long-term holding when an issue is open:</strong> consider SGBs for interest plus gold exposure, if the tenure suits you.</li>
+      <li><strong>Keep gold as part of a plan:</strong> decide an allocation rather than chasing price rises, and compare with other goals using the <a href="/tools/savings-goal">Savings Goal Planner</a>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is educational and not investment advice. Gold prices can fall as well as rise and past
+      movement does not guarantee future returns. Verify charges, purity and current tax rules before
+      buying or selling.
+    </p>
+  </section>
+</GuideLayout>

@@ -1,0 +1,163 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'How much can ₹10,000 a month in NPS become in 30 years?',
+    a: 'You invest ₹36 lakh in total. At an assumed 8% annual return the corpus is about ₹1.50 crore, at 10% about ₹2.28 crore, and at 12% about ₹3.53 crore. NPS is market-linked, so these are illustrations, not guarantees, and actual returns will vary.',
+  },
+  {
+    q: 'Can I withdraw the full NPS amount at 60?',
+    a: 'In general, at age 60 you can withdraw up to 60% of the corpus as a lump sum and the rest is used to buy an annuity that pays a regular pension. Rules and options can change, and small-corpus rules may differ, so check current NPS rules near retirement.',
+  },
+  {
+    q: 'Is NPS money locked in?',
+    a: 'Tier I NPS is mainly locked in until age 60, with limited partial withdrawals allowed for specified purposes after certain conditions. That lock-in helps retirement discipline, but means NPS is not suitable for money you may need soon.',
+  },
+  {
+    q: 'Does NPS give a tax benefit?',
+    a: 'NPS contributions may qualify for tax deduction under the old tax regime, including a specific additional deduction for NPS within limits, subject to current rules. Tax benefits depend on your regime and income, so verify the current treatment before investing only for tax saving.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'NPS Basics in India: How the National Pension System Works',
+      description: 'NPS explained with a ₹10,000/month, 30-year worked example, Tier I lock-in, equity cap, tax benefit in general and market risk.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/nps-basics-india',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="NPS Basics India - Returns Example, Lock-in and Tax"
+  description="NPS basics for India with a ₹10,000/month, 30-year example. Tier I lock-in, 60% lump sum at 60, annuity, equity cap, tax and market risk."
+  heading="NPS Basics in India: How the National Pension System Works"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate mutual fund SIP growth for your monthly amount and time period.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find how much to save monthly to reach a target amount.' },
+    { title: 'Salary & Tax Calculator', href: '/tools/salary-calculator', description: 'Compare old vs new tax regime on your salary income.' },
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Calculate fixed deposit maturity with quarterly compounding.' },
+  ]}
+>
+  <section>
+    <p>
+      The National Pension System (NPS) is a government-regulated retirement scheme where your money is
+      invested in market-linked funds — a mix of equity, corporate bonds and government securities —
+      managed by pension fund managers. It is built for one job: building a corpus by age 60 that can
+      partly be taken as a lump sum and partly converted into a regular pension.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> NPS suits money you will not need until around 60 and can leave
+        invested through market ups and downs. Keep emergency and near-term money outside NPS.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worked example: ₹10,000 a month for 30 years</h2>
+    <p>
+      Imagine investing ₹10,000 every month for 30 years. Total invested is ₹36,00,000. The table shows
+      the corpus at different assumed annual returns. NPS returns are market-linked and not guaranteed;
+      these figures are illustrations to show compounding, not promises of what you will get.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Assumed return</th><th>You invest</th><th>Corpus at 60</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8% a year</td><td>₹36,00,000</td><td>≈ ₹1,50,00,000</td><td>≈ ₹1,14,00,000</td></tr>
+          <tr><td>10% a year</td><td>₹36,00,000</td><td>≈ ₹2,28,00,000</td><td>≈ ₹1,92,00,000</td></tr>
+          <tr><td>12% a year</td><td>₹36,00,000</td><td>≈ ₹3,53,00,000</td><td>≈ ₹3,17,00,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      At the 10% illustration, the corpus is about ₹2.28 crore. In general, at age 60 up to 60% can be
+      taken as a lump sum — illustratively about ₹1.37 crore of that corpus — and the rest is used to buy
+      an annuity, which pays a regular pension. The annuity amount depends on rates and options available
+      when you retire, so it cannot be known decades in advance.
+    </p>
+  </section>
+
+  <section>
+    <h2>Tier I, lock-in and withdrawals</h2>
+    <ul>
+      <li><strong>Tier I is the retirement account:</strong> this is the main NPS account with tax benefits in general and a lock-in broadly until age 60.</li>
+      <li><strong>Limited partial withdrawals:</strong> after meeting conditions, partial withdrawals may be allowed for specified purposes such as children's education or marriage, house purchase or medical treatment, within limits.</li>
+      <li><strong>At 60:</strong> up to 60% lump sum in general, with the balance going into an annuity. You may also have options to defer or withdraw in stages as per current rules.</li>
+      <li><strong>Early exit is restricted:</strong> leaving before 60 is generally difficult and a larger share may have to go into an annuity, which is why NPS should not hold money you may need early.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where your money is invested</h2>
+    <ul>
+      <li><strong>Asset classes:</strong> equity, corporate debt, government securities and alternative assets, depending on the choices available.</li>
+      <li><strong>Equity cap in general:</strong> equity exposure is capped — generally up to 75% under active choice for younger investors, reducing as per rules and lifecycle options. Check current limits when you choose.</li>
+      <li><strong>Active vs auto choice:</strong> you can choose your own allocation within limits, or a lifecycle fund that reduces equity as you age.</li>
+      <li><strong>Market risk:</strong> equity and bond values move with markets. Your corpus can fall in a bad year, especially with higher equity exposure, and recover later. There is no guaranteed return.</li>
+      <li><strong>Low-cost structure:</strong> NPS is generally known for low fund management costs compared with many other products, though account and other charges may apply.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tax benefit, in general</h2>
+    <p>
+      NPS contributions may be eligible for deduction under the old tax regime, including a specific
+      additional NPS deduction within prescribed limits, over and above the general deduction limit.
+      Employer contributions can also have tax treatment for salaried employees as per rules. Benefits
+      depend on the regime you choose and rules in force that year, and withdrawal and annuity taxation
+      follow their own rules. Use the <a href="/tools/salary-calculator">Salary &amp; Tax Calculator</a> to
+      compare regimes, and verify current NPS tax rules before relying on them.
+    </p>
+  </section>
+
+  <section>
+    <h2>Who should consider NPS?</h2>
+    <ol>
+      <li><strong>Retirement is 15–30 years away</strong> and you want a disciplined, locked-in retirement bucket separate from other savings.</li>
+      <li><strong>You can tolerate market movement</strong> and will not panic-exit during falls; the long horizon is what gives equity exposure time to work.</li>
+      <li><strong>You already have an emergency fund</strong> and near-term goals covered elsewhere, so the lock-in will not force borrowing in a crisis.</li>
+      <li><strong>You want a pension component</strong> at retirement, not only a lump sum you must manage yourself.</li>
+    </ol>
+    <p>
+      Compare the illustration with other long-term options using the
+      <a href="/tools/sip-calculator">SIP Calculator</a> and work backwards from a retirement target with
+      the <a href="/tools/savings-goal">Savings Goal Planner</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is educational and not investment or tax advice. NPS is market-linked and returns are not
+      guaranteed. Read scheme documents carefully and check current NPS rules from official sources.
+    </p>
+  </section>
+</GuideLayout>

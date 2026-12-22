@@ -1,0 +1,159 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'Is credit card EMI cheaper than a personal loan?',
+    a: 'Usually not. In our example, ₹1 lakh over 12 months at 36% on card EMI costs about ₹10,046 a month and ₹1,20,555 in total, while a personal loan at 12% costs about ₹8,885 a month and ₹1,06,619 in total. Always compare the actual rate and fees offered to you.',
+  },
+  {
+    q: 'What extra charges apply to credit card EMI?',
+    a: 'There may be a processing fee, and GST is generally charged on the interest portion of card EMI. Interest is calculated on the reducing balance, but the headline rate is often much higher than a personal loan rate, so the total cost adds up quickly.',
+  },
+  {
+    q: 'Does credit card EMI block my credit limit?',
+    a: 'Yes, generally the EMI amount blocks part of your available credit limit, which is released gradually as you repay. A personal loan does not block your card limit, though it does add a separate repayment obligation.',
+  },
+  {
+    q: 'When does credit card EMI make sense?',
+    a: 'It can make sense for a small amount, a short tenure, or a genuine no-cost EMI offer where the discount offsets the interest and fees. For larger amounts or longer tenures, a personal loan at a lower rate is usually cheaper if you are eligible.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Credit Card EMI vs Personal Loan: Which Costs Less?',
+      description: 'Credit card EMI vs personal loan compared on ₹1 lakh over 12 months and ₹50,000 over 24 months, plus fees, GST on interest and credit limit block.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/credit-card-emi-vs-personal-loan',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Credit Card EMI vs Personal Loan - Cost Compared"
+  description="Credit card EMI vs personal loan with worked examples on ₹1 lakh and ₹50,000. Monthly EMI, total cost, fees, GST on interest and when each makes sense."
+  heading="Credit Card EMI vs Personal Loan: Which Costs Less?"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Calculate monthly EMI, total interest and total repayment for a loan.' },
+    { title: 'Loan Compare', href: '/tools/loan-compare', description: 'Compare loan options side by side by EMI and total cost.' },
+    { title: 'Loan Eligibility', href: '/tools/loan-eligibility', description: 'Estimate how much loan you may be eligible for.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find how much to save monthly to reach a target amount.' },
+  ]}
+>
+  <section>
+    <p>
+      Converting a big card bill into EMI takes a few taps, and a personal loan needs an application — so
+      card EMI often feels easier. Easier is not the same as cheaper. Card EMI rates are commonly far
+      higher than personal loan rates, and over a year or two that difference becomes thousands of rupees.
+      This guide compares both on the same amounts so you can see the real cost.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> compare total repayment, not just the monthly EMI. A lower EMI over
+        a longer period can still cost much more in total. Check your own figures in the
+        <a href="/tools/emi-calculator">EMI Calculator</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worked example 1: ₹1 lakh over 12 months</h2>
+    <p>
+      Assume you need ₹1,00,000 and repay over 12 months. The card EMI example uses an assumed 36% annual
+      rate and the personal loan an assumed 12% annual rate. These are illustrative assumptions, not
+      offers; your actual rate depends on the bank, your credit profile and the product.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Assumed rate</th><th>Monthly EMI</th><th>Total repayment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Credit card EMI</td><td>36% a year</td><td>≈ ₹10,046</td><td>≈ ₹1,20,555</td></tr>
+          <tr><td>Personal loan</td><td>12% a year</td><td>≈ ₹8,885</td><td>≈ ₹1,06,619</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      On the same ₹1 lakh, the personal loan example costs about ₹13,936 less in total and about ₹1,161
+      less every month. That is before any processing fee or GST on card EMI interest, which would widen
+      the gap further.
+    </p>
+  </section>
+
+  <section>
+    <h2>Worked example 2: ₹50,000 over 24 months</h2>
+    <p>
+      Smaller amounts over longer tenures show the same pattern. For ₹50,000 repaid over 24 months:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Assumed rate</th><th>Total repayment</th><th>Cost over ₹50,000</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Credit card EMI</td><td>42% a year</td><td>≈ ₹74,727</td><td>≈ ₹24,727</td></tr>
+          <tr><td>Personal loan</td><td>13% a year</td><td>≈ ₹57,050</td><td>≈ ₹7,050</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Here the card EMI example costs about ₹17,677 more in total — nearly half the amount borrowed again
+      in interest. Stretching tenure lowers the monthly EMI but increases total interest, especially at
+      card EMI rates.
+    </p>
+  </section>
+
+  <section>
+    <h2>Charges and side effects to check</h2>
+    <ul>
+      <li><strong>Processing fees:</strong> both options may charge a processing fee, sometimes as a percentage of the amount. Add it to total cost before comparing.</li>
+      <li><strong>GST on interest:</strong> GST is generally charged on the interest portion of credit card EMI, so your bill can be slightly higher than EMI multiplied by tenure.</li>
+      <li><strong>Credit limit block:</strong> card EMI generally blocks part of your available credit limit, released as you repay. That can hurt if you need the card for other spending or emergencies.</li>
+      <li><strong>Foreclosure and prepayment:</strong> closing early may attract charges on either option. Check whether part-prepayment is allowed and what it costs.</li>
+      <li><strong>Credit score:</strong> missed payments on either can damage your credit score. A new personal loan also appears as a separate loan account.</li>
+      <li><strong>No-cost EMI:</strong> some merchant offers discount the price to offset interest. It is only truly low cost if the discounted price matches the best cash price and fees are nil or small.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>When each makes sense</h2>
+    <ol>
+      <li><strong>Choose a personal loan</strong> for larger amounts, tenures of a year or more, or when you can get a rate well below card EMI rates. Compare options in <a href="/tools/loan-compare">Loan Compare</a>.</li>
+      <li><strong>Consider card EMI</strong> for a small purchase, a short tenure of a few months, or a genuine no-cost EMI where total payable equals the best available price.</li>
+      <li><strong>Avoid both if you can save first.</strong> For non-urgent purchases, saving monthly avoids interest entirely; the <a href="/tools/savings-goal">Savings Goal Planner</a> shows the monthly amount needed.</li>
+      <li><strong>Never pay only the minimum due</strong> on a card as a long-term plan; revolving card interest is typically even more expensive than EMI conversion.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is educational and not financial advice. Rates, fees and GST treatment vary by bank and
+      product and can change; read the loan or EMI terms carefully before borrowing.
+    </p>
+  </section>
+</GuideLayout>

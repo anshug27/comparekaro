@@ -1,17 +1,29 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
   name: 'EMI Calculator',
   url: 'https://comparekaro.download/tools/emi-calculator',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Any',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   description: 'Free EMI calculator for home loan, car loan, and personal loan. Calculate monthly EMI, total interest, and view amortization schedule.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'What is EMI?', acceptedAnswer: { '@type': 'Answer', text: 'EMI stands for Equated Monthly Installment. It is the fixed amount you pay to the bank each month until your loan is fully repaid. Each EMI payment includes both principal repayment and interest.' } },
+        { '@type': 'Question', name: 'Does prepayment reduce EMI?', acceptedAnswer: { '@type': 'Answer', text: "Prepayment reduces your outstanding principal. Depending on your bank's policy, it can either reduce your EMI amount or reduce the loan tenure. Most banks don't charge prepayment penalties on floating-rate loans as per RBI guidelines." } },
+      ],
+    },
+  ],
 };
 ---
 
@@ -179,6 +191,13 @@ const schema = {
       <p>Prepayment reduces your outstanding principal. Depending on your bank's policy, it can either reduce your EMI amount or reduce the loan tenure. Most banks don't charge prepayment penalties on floating-rate loans as per RBI guidelines.</p>
     </div>
   </section>
+
+  <RelatedLinks links={[
+      { title: 'Loan Comparison', href: '/tools/loan-compare', description: 'Compare loan offers side by side before you borrow.' },
+      { title: 'Home Loan EMI for ₹50 Lakh', href: '/guides/home-loan-emi-50-lakh', description: 'EMI at 8%, 8.5% and 9% over 15 to 30 years.' },
+      { title: 'Prepayment vs Investing', href: '/guides/home-loan-prepayment-vs-investing', description: 'Should extra money prepay the loan or go into a SIP?' },
+      { title: 'Rent vs Buy Calculator', href: '/tools/rent-vs-buy', description: 'Compare renting against buying over 5 to 30 years.' },
+    ]} />
 
   <script>
     function formatINR(num: number): string {

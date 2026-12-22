@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 
 const schema = {
@@ -120,6 +121,13 @@ const schema = {
       <p>FD interest is taxable as per your income tax slab. Banks deduct TDS at 10% if interest exceeds &#8377;40,000/year (&#8377;50,000 for senior citizens). You can submit Form 15G/15H to avoid TDS if your total income is below the taxable limit.</p>
     </div>
   </section>
+
+  <RelatedLinks links={[
+      { title: 'FD vs RD Guide', href: '/guides/fd-vs-rd', description: 'Lump sum or monthly deposit: worked examples.' },
+      { title: 'SIP vs FD Guide', href: '/guides/sip-vs-fd', description: 'Which suits your goal and time period?' },
+      { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate mutual fund SIP growth.' },
+      { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Plan monthly savings for a target amount.' },
+    ]} />
 
   <script>
     function formatINR(num: number): string {
