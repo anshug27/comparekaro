@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdUnit from '../../components/AdUnit.astro';
+
+const guides = [
+  {
+    title: 'Home Loan EMI for ₹50 Lakh: Rates and Tenures Compared',
+    href: '/guides/home-loan-emi-50-lakh',
+    description: 'See the monthly EMI, total interest and total repayment for a ₹50 lakh home loan at 8%, 8.5% and 9% over 15 to 30 years, plus what paying ₹5,000 extra a month can save.',
+    category: 'Home Loans',
+    readTime: '5 min read',
+  },
+  {
+    title: 'SIP vs FD: Which Is Better for Your Money?',
+    href: '/guides/sip-vs-fd',
+    description: 'A worked ₹10,000-a-month example over 15 years, the real differences in risk, returns, tax and liquidity, and a simple rule for choosing between a mutual fund SIP and a bank FD.',
+    category: 'Investing',
+    readTime: '6 min read',
+  },
+  {
+    title: 'How to Choose a Prepaid Plan Under ₹299',
+    href: '/guides/prepaid-plan-under-299',
+    description: 'Daily data, validity, cost per day and cost per GB explained with examples, so you can pick a Jio, Airtel, Vi or BSNL recharge that fits how you actually use your phone.',
+    category: 'Mobile Plans',
+    readTime: '5 min read',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'CompareKaro Guides',
+  url: 'https://comparekaro.download/guides',
+  description: 'Practical India-specific guides on home loan EMI, SIP vs FD, and choosing a prepaid mobile plan, with worked examples and free calculators.',
+};
+---
+
+<Layout
+  title="Guides - Money and Mobile Plan Advice for India"
+  description="Practical guides with worked examples: home loan EMI for ₹50 lakh, SIP vs FD, and how to choose a prepaid plan under ₹299. Free tools included."
+  schema={schema}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-indigo-400">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-white">Guides</span>
+    </nav>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Guides</h1>
+    <p class="text-lg text-gray-400 max-w-3xl leading-relaxed mb-10">
+      Short, practical explainers built around real numbers. Each guide shows the maths, gives worked
+      examples in rupees, and links to the free CompareKaro tool that does the calculation for your own figures.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {guides.map((guide) => (
+        <a href={guide.href} class="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-colors flex flex-col">
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-3">{guide.category} · {guide.readTime}</p>
+          <h2 class="text-xl font-bold text-white leading-snug mb-3">{guide.title}</h2>
+          <p class="text-sm text-gray-500 leading-relaxed flex-1">{guide.description}</p>
+          <p class="text-indigo-400 text-sm font-semibold mt-5">Read the guide &rarr;</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="glass rounded-2xl p-6 mt-10">
+      <h2 class="text-xl font-bold text-white mb-2">How we write these guides</h2>
+      <p class="text-gray-400 leading-relaxed">
+        Examples use round figures and clearly stated interest rates so you can check every number with our
+        calculators. Rates and plan prices change often, so treat the examples as illustrations, confirm the
+        current figure with your bank or operator, and then run your exact numbers in the linked tool.
+      </p>
+    </div>
+  </section>
+  <AdUnit />
+</Layout>

@@ -19,7 +19,7 @@ const schema = {
   '@type': 'WebSite',
   name: 'CompareKaro',
   url: 'https://comparekaro.download',
-  description: 'Free comparison tools for India - compare mobile plans, phones, laptops, calculate EMI, SIP, fuel costs, and more. 18+ tools.',
+  description: 'Free comparison tools for India - compare mobile plans, phones, laptops, calculate EMI, SIP, fuel costs, and more. 40+ tools.',
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://comparekaro.download/compare?q={search_term_string}',
@@ -82,7 +82,7 @@ const schema = {
         {stats.map(s => (
           <div class="glass rounded-2xl px-6 py-5 text-center group hover:bg-white/[0.06] hover:scale-105 transition-all duration-300 tilt-hover">
             <div class="text-2xl mb-2 icon-bounce inline-block">{s.icon}</div>
-            <p class="text-3xl font-extrabold gradient-text" data-count={s.value}>0+</p>
+            <p class="text-3xl font-extrabold gradient-text" data-count={s.value}>{s.value}+</p>
             <p class="text-sm font-medium text-gray-500 mt-1">{s.label}</p>
           </div>
         ))}
@@ -98,7 +98,7 @@ const schema = {
     <div class="text-center mb-14 fade-up">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-4">Popular</div>
       <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Tools You'll Love</h2>
-      <p class="text-gray-500 max-w-2xl mx-auto text-lg">Free calculators and comparison tools used by thousands of Indians every day.</p>
+      <p class="text-gray-500 max-w-2xl mx-auto text-lg">Free calculators and comparison tools built for Indian prices, plans and tax rules. No sign-up needed.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 stagger">
@@ -203,6 +203,41 @@ const schema = {
         </a>
       </div>
     </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+    <p class="text-center text-sm text-gray-500">
+      Disclosure: some product links on CompareKaro are affiliate links. If you buy through them, we may earn a
+      small commission at no extra cost to you. Rankings are based on specs and prices, not commission.
+      <a href="/privacy" class="text-indigo-400 hover:text-indigo-300">Read our policy</a>.
+    </p>
+  </section>
+
+  <!-- Guides -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center mb-14 fade-up">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-4">Guides</div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Money Guides With Real Numbers</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto text-lg">Worked examples in rupees, explained simply, with free tools to run your own figures.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="/guides/home-loan-emi-50-lakh" class="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-colors">
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-3">Home Loans</p>
+        <h3 class="text-xl font-bold text-white mb-2">Home Loan EMI for ₹50 Lakh</h3>
+        <p class="text-sm text-gray-500">EMI at 8%, 8.5% and 9% over 15 to 30 years, and what ₹5,000 extra a month can save.</p>
+      </a>
+      <a href="/guides/sip-vs-fd" class="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-colors">
+        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3">Investing</p>
+        <h3 class="text-xl font-bold text-white mb-2">SIP vs FD: Which Is Better?</h3>
+        <p class="text-sm text-gray-500">A ₹10,000-a-month, 15-year worked example, plus risk, tax and liquidity compared.</p>
+      </a>
+      <a href="/guides/prepaid-plan-under-299" class="glass rounded-2xl p-6 hover:bg-white/[0.06] transition-colors">
+        <p class="text-xs font-semibold uppercase tracking-wider text-orange-400 mb-3">Mobile Plans</p>
+        <h3 class="text-xl font-bold text-white mb-2">Choose a Prepaid Plan Under ₹299</h3>
+        <p class="text-sm text-gray-500">Daily data, cost per day and cost per GB explained, so you stop overpaying for recharges.</p>
+      </a>
+    </div>
+    <p class="text-center mt-8"><a href="/guides" class="text-indigo-400 hover:text-indigo-300 font-semibold">View all guides &rarr;</a></p>
   </section>
 
   <!-- StudyGenie Promo -->

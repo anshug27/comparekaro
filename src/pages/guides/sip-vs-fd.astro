@@ -1,0 +1,157 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'Is SIP better than FD?',
+    a: 'For long goals of 7 years or more, an equity mutual fund SIP has historically had the potential to beat FD returns, but returns are not guaranteed and values can fall. For money needed in 1 to 3 years, or an emergency fund, an FD is usually the safer choice because the maturity amount is known in advance.',
+  },
+  {
+    q: 'How much will a ₹10,000 SIP become in 15 years?',
+    a: 'You invest ₹18 lakh in total. At an assumed 10% annual return it grows to about ₹41.8 lakh, and at 12% to about ₹50.5 lakh. These are illustrations, not promises; actual mutual fund returns vary year to year.',
+  },
+  {
+    q: 'Is FD interest taxable?',
+    a: 'Yes. FD interest is taxed at your income tax slab rate every year, even if you choose cumulative payout at maturity. Banks deduct TDS when interest crosses the applicable threshold. Mutual fund gains are taxed as capital gains when you redeem, with rules that depend on fund type and holding period.',
+  },
+  {
+    q: 'Can I invest in both SIP and FD?',
+    a: 'Yes, and many people do. A common split is to keep emergency money and near-term goals in FD or savings, and invest long-term goals through SIP. The right mix depends on when you need the money and how much ups and downs you can tolerate.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'SIP vs FD: Which Is Better for Your Money?',
+      description: 'Worked example of ₹10,000 a month for 15 years in SIP vs FD-style returns, plus risk, tax and liquidity differences explained for Indian investors.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/sip-vs-fd',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="SIP vs FD - Which Is Better? Worked Example"
+  description="SIP vs FD compared with a ₹10,000/month, 15-year worked example. Returns, risk, tax, liquidity and a simple rule to choose for your goal."
+  heading="SIP vs FD: Which Is Better for Your Money?"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'Estimate mutual fund SIP growth for your monthly amount and time period.' },
+    { title: 'FD Calculator', href: '/tools/fd-calculator', description: 'Calculate fixed deposit maturity with quarterly compounding.' },
+    { title: 'Savings Goal Planner', href: '/tools/savings-goal', description: 'Find how much to save monthly to reach a target amount.' },
+    { title: 'Salary & Tax Calculator', href: '/tools/salary-calculator', description: 'Compare old vs new tax regime on your salary income.' },
+  ]}
+>
+  <section>
+    <p>
+      “Should I put my money in a SIP or an FD?” is one of the most common money questions in India. The
+      honest answer is that they solve different problems. A fixed deposit gives you a known amount on a
+      known date. A mutual fund SIP gives you market-linked growth that is usually higher over long periods,
+      but with ups and downs along the way. This guide compares both with the same monthly amount so the
+      difference is easy to see.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Simple rule:</strong> money needed within about 3 years, or your emergency fund, belongs in
+        FD or savings. Money for goals 7+ years away can usually take equity SIP risk. Try your own numbers
+        in the <a href="/tools/sip-calculator">SIP Calculator</a> and
+        <a href="/tools/fd-calculator">FD Calculator</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worked example: ₹10,000 a month for 15 years</h2>
+    <p>
+      Imagine investing ₹10,000 every month for 15 years. Total invested is ₹18,00,000 either way. The
+      table shows what that becomes at different assumed annual returns. FD-style rows use typical deposit
+      rates for illustration; SIP rows use assumed mutual fund returns, which are never guaranteed.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Assumed return</th><th>You invest</th><th>Final value</th><th>Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6.5% (FD-like)</td><td>₹18,00,000</td><td>₹30,51,890</td><td>₹12,51,890</td></tr>
+          <tr><td>7.0% (FD-like)</td><td>₹18,00,000</td><td>₹31,88,112</td><td>₹13,88,112</td></tr>
+          <tr><td>10% (SIP illustration)</td><td>₹18,00,000</td><td>₹41,79,243</td><td>₹23,79,243</td></tr>
+          <tr><td>12% (SIP illustration)</td><td>₹18,00,000</td><td>₹50,45,760</td><td>₹32,45,760</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Two lessons stand out. First, compounding does heavy lifting over 15 years: even at 7%, ₹18 lakh of
+      deposits grows past ₹31 lakh. Second, a few extra percentage points a year make a large difference
+      over long periods, which is the main attraction of equity SIPs, and also why their risk has to be
+      respected.
+    </p>
+    <p>
+      For a lump sum, the same idea applies. ₹5,00,000 in an FD at 7% with quarterly compounding for
+      5 years matures to about ₹7,07,389, earning roughly ₹2,07,389 in interest before tax.
+    </p>
+  </section>
+
+  <section>
+    <h2>Risk: guaranteed vs market-linked</h2>
+    <ul>
+      <li><strong>FD:</strong> return is fixed when you book it. Bank deposits are insured by DICGC up to ₹5 lakh per depositor per bank, covering principal and interest.</li>
+      <li><strong>SIP:</strong> money goes into mutual funds, often equity funds. Value can fall 10–20% or more in a bad year and recover later. There is no guarantee, which is why time horizon matters so much.</li>
+      <li><strong>Inflation:</strong> if prices rise faster than your FD rate after tax, your money quietly loses buying power. Equity has historically beaten inflation over long periods, but not in every period.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tax and liquidity differences</h2>
+    <ul>
+      <li><strong>FD tax:</strong> interest is taxed at your slab rate each year, even for cumulative FDs paid at maturity. TDS may apply once interest crosses the threshold.</li>
+      <li><strong>SIP tax:</strong> gains are taxed when you redeem, as capital gains. Equity and debt funds are treated differently, and rules change, so check the current treatment before investing large amounts.</li>
+      <li><strong>Early exit:</strong> breaking an FD usually costs a penalty of around 0.5–1% on interest. SIPs can generally be stopped anytime, though some funds have exit loads in the first year and ELSS funds lock in for 3 years.</li>
+      <li><strong>Flexibility:</strong> SIP amounts can be increased as income rises, which suits salaried investors. FDs suit a fixed lump sum you want to park safely.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>So, which one should you choose?</h2>
+    <ol>
+      <li><strong>Emergency fund (3–6 months of expenses):</strong> savings account or FD. Safety and instant access matter more than return.</li>
+      <li><strong>Goal within 1–3 years</strong> (fees, travel, down payment soon): FD or similarly low-risk options, because a market fall just before you need the money can hurt.</li>
+      <li><strong>Goal after 7+ years</strong> (retirement, child's higher education): equity SIP is usually the stronger candidate, if you can stay invested through falls.</li>
+      <li><strong>Not sure:</strong> split it. Many households keep near-term money in FD and run a SIP for long-term goals at the same time.</li>
+    </ol>
+    <p>
+      Use the <a href="/tools/savings-goal">Savings Goal Planner</a> to work backwards from your target
+      amount and date, then compare the monthly figure under FD-like and SIP-like return assumptions.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is educational and not investment advice. Mutual fund investments are subject to market
+      risks; read all scheme documents carefully and consider speaking to a SEBI-registered adviser for
+      personal advice.
+    </p>
+  </section>
+</GuideLayout>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+}
+
+const { title, text } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, 'https://comparekaro.download').href;
+const shareText = text ?? title;
+const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
+---
+
+<div class="flex flex-wrap items-center gap-3 mt-5">
+  <span class="text-sm font-medium text-gray-500">Share:</span>
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors"
+  >
+    WhatsApp
+  </a>
+  <button
+    type="button"
+    class="copy-link-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 text-sm font-semibold hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+    data-url={pageUrl}
+  >
+    Copy link
+  </button>
+</div>
+
+<script>
+  if (!(window as any).__comparekaroCopyLinkReady) {
+    (window as any).__comparekaroCopyLinkReady = true;
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as HTMLElement).closest('.copy-link-btn') as HTMLButtonElement | null;
+      if (!button) return;
+      const url = button.dataset.url || window.location.href;
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Link copied';
+      } catch {
+        button.textContent = url;
+      }
+      setTimeout(() => { button.textContent = original; }, 2000);
+    });
+  }
+</script>

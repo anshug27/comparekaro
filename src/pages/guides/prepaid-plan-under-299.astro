@@ -1,0 +1,158 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'How much daily data do I actually need?',
+    a: 'Light users on Wi-Fi most of the day often manage with 1 to 1.5 GB a day. Regular video, maps and social media use usually needs about 2 GB a day. Heavy users who stream in HD or use a hotspot should look at 2.5 GB a day or more, which may mean going above ₹299.',
+  },
+  {
+    q: 'Is a 28-day plan or a longer validity plan better value?',
+    a: 'Longer validity plans usually have a lower cost per day and save you from recharging every month, but you pay more upfront. Compare cost per day, not just the sticker price, and check that the daily data limit stays the same.',
+  },
+  {
+    q: 'What does cost per GB mean?',
+    a: 'It is the plan price divided by the total data you get. For example, a ₹299 plan with 1.5 GB a day for 28 days gives 42 GB, so about ₹7.12 per GB. The same price with 2 GB a day gives 56 GB, about ₹5.34 per GB, which is better value if you will use the extra data.',
+  },
+  {
+    q: 'Should I choose a plan only by price?',
+    a: 'No. Network quality where you live and travel matters more than a small price difference. Check coverage for Jio, Airtel, Vi and BSNL in your area, then compare plans within the operators that work well for you.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'How to Choose a Prepaid Plan Under ₹299',
+      description: 'A criteria-based guide to choosing a prepaid recharge under ₹299 in India: daily data, validity, cost per day, cost per GB, 5G and OTT benefits.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/prepaid-plan-under-299',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="How to Choose a Prepaid Plan Under ₹299"
+  description="Choose the right prepaid plan under ₹299: daily data, validity, cost per day and per GB explained with examples for Jio, Airtel, Vi and BSNL users."
+  heading="How to Choose a Prepaid Plan Under ₹299"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'Mobile Plan Finder', href: '/tools/plan-finder', description: 'Compare current Jio, Airtel, Vi and BSNL prepaid plans by budget, data and validity.' },
+    { title: 'Broadband Comparison', href: '/tools/broadband-compare', description: 'Heavy data use at home? Compare broadband plans instead of burning mobile data.' },
+    { title: 'OTT Comparison', href: '/tools/ott-compare', description: 'Compare streaming subscriptions before paying extra for a bundled OTT plan.' },
+    { title: 'Phone Comparison', href: '/compare', description: 'Compare phones side by side with specs and prices.' },
+  ]}
+>
+  <section>
+    <p>
+      Prepaid plans under ₹299 are where most Indian mobile users live, and operators change prices and
+      benefits often. Instead of chasing one “best plan” that may change next month, use the five checks
+      below. They take two minutes, work for Jio, Airtel, Vi and BSNL, and stop you paying for data you
+      never use, or running out mid-month.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Quick method:</strong> pick your daily data need first, then compare plans by cost per day
+        and cost per GB. See current options in the
+        <a href="/tools/plan-finder">Mobile Plan Finder</a> and filter by your budget.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Start with daily data, not price</h2>
+    <ul>
+      <li><strong>About 1–1.5 GB/day:</strong> messaging, browsing, maps, some music, and Wi-Fi at home or office. Many users are fine here.</li>
+      <li><strong>About 2 GB/day:</strong> regular YouTube, Instagram reels, video calls and commuting use. This is the sweet spot for most people.</li>
+      <li><strong>2.5 GB/day or more:</strong> HD streaming, hotspot for a laptop, or no home Wi-Fi. Under ₹299 this is harder to find; consider whether home broadband plus a smaller mobile plan is cheaper overall.</li>
+    </ul>
+    <p>
+      Check your phone's data usage screen for the last month before deciding. People routinely overbuy
+      data “just in case” and then use half of it.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Compare cost per day and cost per GB</h2>
+    <p>
+      Two plans can both cost ₹299 and offer very different value. These examples show the maths; use the
+      same method on whichever plans are live when you recharge.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Example plan</th><th>Validity</th><th>Total data</th><th>Cost/day</th><th>Cost/GB</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>₹299, 1.5 GB/day</td><td>28 days</td><td>42 GB</td><td>₹10.68</td><td>₹7.12</td></tr>
+          <tr><td>₹299, 2 GB/day</td><td>28 days</td><td>56 GB</td><td>₹10.68</td><td>₹5.34</td></tr>
+          <tr><td>₹239, 1.5 GB/day</td><td>28 days</td><td>42 GB</td><td>₹8.54</td><td>₹5.69</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The ₹239 example is cheaper per day and per GB than the ₹299 plan with the same data. But if you
+      genuinely use 2 GB a day, the ₹299 plan with more data avoids top-up packs, which are usually poor
+      value. The right answer depends on your usage, which is why step 1 comes first.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Validity: 28 days is not a month</h2>
+    <p>
+      Most budget plans run 28 days, so you recharge about 13 times a year, not 12. When comparing a
+      28-day plan with a 56-day, 84-day or annual plan, always convert to cost per day. Longer plans often
+      win on cost per day and remove monthly recharge hassle, at the cost of paying more upfront and being
+      locked in if prices fall.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. Check the extras you will actually use</h2>
+    <ul>
+      <li><strong>Unlimited 5G:</strong> valuable only if your phone supports 5G and coverage is good where you spend time. It can make a smaller daily-data plan feel unlimited.</li>
+      <li><strong>OTT bundles:</strong> worth it only if you would pay for that subscription anyway. Compare separately with our <a href="/tools/ott-compare">OTT Comparison</a>.</li>
+      <li><strong>Calls and SMS:</strong> most plans include unlimited calls; check SMS limits if you rely on OTPs and banking alerts.</li>
+      <li><strong>Data rollover and night data:</strong> useful for some users, irrelevant for others. Do not pay extra for benefits you will not touch.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Network quality beats a small saving</h2>
+    <p>
+      A plan that is ₹30 cheaper is no bargain if calls drop at home or data crawls at work. Ask people
+      around you which operator works best in your building and on your commute, test with a short plan if
+      you are switching, and only then optimise price within that operator. Our
+      <a href="/tools/plan-finder">Plan Finder</a> lets you filter by operator, budget and daily data
+      together, which is the fastest way to shortlist.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      Plan prices and benefits change frequently and vary by circle. Examples above explain the method;
+      confirm the current plan details in the Plan Finder and with your operator before recharging.
+    </p>
+  </section>
+</GuideLayout>

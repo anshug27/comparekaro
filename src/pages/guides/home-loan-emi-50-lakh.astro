@@ -1,0 +1,165 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const faqs = [
+  {
+    q: 'What is the EMI for a ₹50 lakh home loan?',
+    a: 'At 8.5% interest over 20 years, the EMI is about ₹43,391 a month. At 8% it falls to about ₹41,822, and at 9% it rises to about ₹44,986. The exact EMI depends on the rate your bank offers and the tenure you choose.',
+  },
+  {
+    q: 'Is a longer tenure better because the EMI is lower?',
+    a: 'A longer tenure lowers the monthly EMI but increases total interest a lot. At 8.5%, stretching ₹50 lakh from 20 to 30 years cuts the EMI from ₹43,391 to ₹38,446, but total interest rises from about ₹54.1 lakh to about ₹88.4 lakh.',
+  },
+  {
+    q: 'How much salary do I need for a ₹50 lakh home loan?',
+    a: 'A common rule is to keep all EMIs within about 40% of take-home pay. For an EMI of ₹43,391, that means a monthly take-home of roughly ₹1.08 lakh or more, before counting any other loans.',
+  },
+  {
+    q: 'Does prepaying a home loan really save much?',
+    a: 'Yes. On a ₹50 lakh loan at 8.5% over 20 years, paying ₹5,000 extra every month can finish the loan in about 15 years 7 months and save roughly ₹13.9 lakh in interest, assuming no prepayment charges.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Home Loan EMI for ₹50 Lakh: Rates and Tenures Compared',
+      description: 'Monthly EMI, total interest and total repayment for a ₹50 lakh home loan at 8%, 8.5% and 9% over 15, 20, 25 and 30 years.',
+      dateModified: '2026-12-22',
+      author: { '@type': 'Organization', name: 'CompareKaro' },
+      publisher: { '@type': 'Organization', name: 'CompareKaro' },
+      mainEntityOfPage: 'https://comparekaro.download/guides/home-loan-emi-50-lakh',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<GuideLayout
+  title="Home Loan EMI for ₹50 Lakh - EMI at 8%, 8.5% and 9%"
+  description="What is the EMI on a ₹50 lakh home loan? Compare monthly EMI, total interest and repayment at 8%, 8.5% and 9% for 15, 20, 25 and 30 year tenures."
+  heading="Home Loan EMI for ₹50 Lakh: Rates and Tenures Compared"
+  updated="22 December 2026"
+  schema={schema}
+  relatedTools={[
+    { title: 'EMI Calculator', href: '/tools/emi-calculator', description: 'Calculate EMI for your exact loan amount, rate and tenure with a year-wise schedule.' },
+    { title: 'Loan Eligibility Calculator', href: '/tools/loan-eligibility', description: 'Check how much home loan you may be eligible for based on your income.' },
+    { title: 'Rent vs Buy Calculator', href: '/tools/rent-vs-buy', description: 'Compare buying a home against renting over 5 to 30 years.' },
+    { title: 'SIP Calculator', href: '/tools/sip-calculator', description: 'See what the same monthly amount could grow to if invested instead.' },
+  ]}
+>
+  <section>
+    <p>
+      A ₹50 lakh home loan is a common size for a flat in many Indian cities, but the EMI can differ by
+      thousands of rupees a month depending on two things: the interest rate and the tenure. This guide
+      shows the exact numbers at three realistic rates, so you can see what a small rate difference or a
+      longer tenure really costs over the life of the loan.
+    </p>
+    <div class="callout">
+      <p class="!mb-0">
+        <strong>Short answer:</strong> at 8.5% over 20 years, a ₹50 lakh home loan has an EMI of about
+        <strong>₹43,391 a month</strong>, total interest of about ₹54.1 lakh, and total repayment of about
+        ₹1.04 crore. Run your own rate and tenure in the
+        <a href="/tools/emi-calculator">EMI Calculator</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>EMI for ₹50 lakh at different rates and tenures</h2>
+    <p>
+      The table below uses the standard reducing-balance EMI formula. Figures are rounded to the nearest
+      rupee, so your bank's schedule may differ by a few rupees.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Rate / Tenure</th><th>15 years</th><th>20 years</th><th>25 years</th><th>30 years</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8.0% EMI</td><td>₹47,783</td><td>₹41,822</td><td>₹38,591</td><td>₹36,688</td></tr>
+          <tr><td>8.5% EMI</td><td>₹49,237</td><td>₹43,391</td><td>₹40,261</td><td>₹38,446</td></tr>
+          <tr><td>9.0% EMI</td><td>₹50,713</td><td>₹44,986</td><td>₹41,960</td><td>₹40,231</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Notice how much the rate matters. On a 20-year loan, moving from 9% to 8% cuts the EMI by about
+      ₹3,164 a month. Over 240 payments that is roughly ₹7.6 lakh less paid in total, which is why it is
+      worth comparing offers and negotiating, especially if you have a strong credit score.
+    </p>
+  </section>
+
+  <section>
+    <h2>The hidden cost of a longer tenure</h2>
+    <p>
+      A longer tenure feels easier month to month, but interest keeps running for more years. At 8.5%:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tenure</th><th>Monthly EMI</th><th>Total interest</th><th>Total repayment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15 years</td><td>₹49,237</td><td>₹38,62,656</td><td>₹88,62,656</td></tr>
+          <tr><td>20 years</td><td>₹43,391</td><td>₹54,13,879</td><td>₹1,04,13,879</td></tr>
+          <tr><td>25 years</td><td>₹40,261</td><td>₹70,78,406</td><td>₹1,20,78,406</td></tr>
+          <tr><td>30 years</td><td>₹38,446</td><td>₹88,40,443</td><td>₹1,38,40,443</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Going from 20 to 30 years reduces the EMI by ₹4,945 a month, yet adds about ₹34.3 lakh in interest.
+      A practical approach many borrowers use is to take a tenure they can comfortably afford, then prepay
+      whenever there is surplus money, rather than locking into the longest tenure from day one.
+    </p>
+  </section>
+
+  <section>
+    <h2>What paying ₹5,000 extra a month can do</h2>
+    <p>
+      Suppose you take the 20-year loan at 8.5% (EMI ₹43,391) and pay an extra ₹5,000 towards principal
+      every month. The loan then closes in about <strong>15 years 7 months</strong> instead of 20 years,
+      and total interest falls by roughly <strong>₹13.9 lakh</strong>. Early prepayments help the most,
+      because interest in the first years is charged on almost the full ₹50 lakh.
+    </p>
+    <p>
+      Before prepaying, check your loan terms. Floating-rate home loans for individuals generally do not
+      carry prepayment charges in India, but fixed-rate loans and some top-up loans can. Also keep an
+      emergency fund aside first; a cheaper loan is not worth having no cash buffer.
+    </p>
+  </section>
+
+  <section>
+    <h2>Can you afford the EMI?</h2>
+    <ul>
+      <li><strong>40% rule:</strong> keep total EMIs within about 40% of take-home pay. An EMI of ₹43,391 needs take-home pay of roughly ₹1.08 lakh a month.</li>
+      <li><strong>Other costs:</strong> budget for registration, stamp duty, maintenance, property tax and insurance on top of the EMI.</li>
+      <li><strong>Rate changes:</strong> most Indian home loans are floating rate, so your EMI or tenure can change when benchmark rates move. Keep some headroom instead of stretching to the maximum.</li>
+      <li><strong>Eligibility:</strong> banks also look at credit score, existing loans and employment stability. Estimate your limit with the <a href="/tools/loan-eligibility">Loan Eligibility Calculator</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <div>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+    <p class="text-sm text-gray-500">
+      This guide is for education only and is not financial advice. Interest rates change; confirm the
+      current rate, fees and prepayment terms with your bank before borrowing.
+    </p>
+  </section>
+</GuideLayout>
