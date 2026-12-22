@@ -181,6 +181,10 @@ function formatPrice(p: number) {
     </div>
   </section>
 
+  <script>
+    import { carVerdict, verdictHtml } from '../../lib/verdict';
+    (window as any).__verdict = { carVerdict, verdictHtml };
+  </script>
   <script define:vars={{ cars }}>
     function filterModels(brandSel, modelSel) {
       const brand = brandSel.value;
@@ -261,6 +265,7 @@ function formatPrice(p: number) {
         </div>
       `;
 
+      html += window.__verdict.verdictHtml(c1.name, c2.name, window.__verdict.carVerdict(c1, c2));
       specs.forEach(spec => {
         const v1 = c1[spec.key], v2 = c2[spec.key];
         let cl1 = '', cl2 = '';

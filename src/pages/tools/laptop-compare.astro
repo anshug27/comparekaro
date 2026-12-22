@@ -281,6 +281,10 @@ const categoryLabels: Record<string, string> = {
     </div>
   </section>
 
+  <script>
+    import { laptopVerdict, verdictHtml } from '../../lib/verdict';
+    (window as any).__verdict = { laptopVerdict, verdictHtml };
+  </script>
   <script define:vars={{ laptops }}>
     // Brand filter for model dropdowns
     function filterModels(brandSel, modelSel) {
@@ -380,6 +384,7 @@ const categoryLabels: Record<string, string> = {
         </div>
       `;
 
+      html += window.__verdict.verdictHtml(d1.name, d2.name, window.__verdict.laptopVerdict(d1, d2));
       specs.forEach(spec => {
         const v1 = d1[spec.key];
         const v2 = d2[spec.key];

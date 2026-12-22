@@ -251,6 +251,10 @@ const sortedBrands = [...brands].sort((a, b) => (phonesByBrand[b]?.length || 0) 
     </div>
   </section>
 
+  <script>
+    import { phoneVerdict, verdictHtml } from '../../lib/verdict';
+    (window as any).__verdict = { phoneVerdict, verdictHtml };
+  </script>
   <script define:vars={{ phones }}>
     // Brand filter for model dropdowns
     function filterModels(brandSelect, modelSelect) {
@@ -359,6 +363,7 @@ const sortedBrands = [...brands].sort((a, b) => (phonesByBrand[b]?.length || 0) 
         </div>
       `;
 
+      html += window.__verdict.verdictHtml(p1.name, p2.name, window.__verdict.phoneVerdict(p1, p2));
       specs.forEach((spec, i) => {
         const v1 = p1[spec.key];
         const v2 = p2[spec.key];
